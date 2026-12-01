@@ -2,6 +2,8 @@
 
 **Active step:** 6 — the paid purchase (`steps-new/6-the-paid-purchase.md`): 6-3 (the live paid path) waits for the store's priced test starter slug.
 
+**Step 10 closed** 2026-12-01 (`steps-done/10.md`, core step 888-1, K7–K9; Roma's «В работу», Telegram 2625): the cart badge is the panel's beacon in blue (`e95f165`); a paid order's empty cart leads to «Купленные?order=…» (`123ce7d`); «Купленные» asks the core about every starter on each show (`4db7657`). No push, no tag — the core's release v0.1.7.
+
 **Step 9 closed** 2026-12-01 (`steps-done/9.md`, core step 881-6, K6; Roma's «Да», Telegram 2557): «Оплатить» sends `returnUrl` and shows «Оплатить в Stripe» with «После оплаты стартер установится сам»; «Купленные?order=…» asks the core once on arrival and follows the install. No push, no tag — the core's release.
 
 Serves: S-03
@@ -14,6 +16,8 @@ Stage: 1
 **Queue:** empty. Open in the quiz: Q-01, Q-02 (defaults taken in step 2).
 
 ## The person's latest decisions (verbatim)
+
+- 2026-12-01, Roma through the core (R2-15, «В работу», Telegram 2625): «кнопка должна быть круглая ровная она должна находиться ровно на той же позиции на которой находится оранжевая метка на странице архитектора она должна иметь количество товаров … расположенные на окружности».
 
 - 2026-12-01, Roma through the core (Telegram 2512, 2514–2518, 2527, 2534): the three defects and «Да» — verbatim in `steps-new/8-buying-test-round-1-fixes.md`.
 
