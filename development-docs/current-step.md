@@ -2,6 +2,8 @@
 
 **Active step:** 6 — the paid purchase (`steps-new/6-the-paid-purchase.md`): 6-3 (the live paid path) waits for the store's priced test starter slug.
 
+**Core step 888-1 fix** 2026-12-01: `steps-done/10.md` migrated by `migrate:sections --apply` (the address `check:section-ids`), the verb «blocks» reworded; the whole prebuild after the last documents' edit — RC=0.
+
 **Step 10 closed** 2026-12-01 (`steps-done/10.md`, core step 888-1, K7–K10; Roma's «В работу», Telegram 2625): the cart badge is the panel's beacon in blue (`e95f165`); a paid order's empty cart leads to «Купленные?order=…» (`123ce7d`); «Купленные» asks the core about every starter on each show (`4db7657`); reopened for K10 — «Его элемент удалён.» without the element's id. No push, no tag — the core's release v0.1.7.
 
 **Step 9 closed** 2026-12-01 (`steps-done/9.md`, core step 881-6, K6; Roma's «Да», Telegram 2557): «Оплатить» sends `returnUrl` and shows «Оплатить в Stripe» with «После оплаты стартер установится сам»; «Купленные?order=…» asks the core once on arrival and follows the install. No push, no tag — the core's release.
