@@ -94,19 +94,28 @@ check('an empty cart is refused', empty.status === 400, empty)
   await paidRepo.addCart({ slug: 'paid-starter', name: 'Paid', price_amount: 1, price_currency: 'USD', added_at: '' })
   const ORD = 'ord-0000000000000000000000aa'
   let paid = false
+  let status = 'open'
+  const SAY = 'Окно оплаты ждёт вас внизу панели проекта.'
+  const PANEL = 'https://core.example/ru'
   const coreOrders = []
   const pc = []
   use({ repo: paidRepo, core: {
-    purchase: async (slugs, lang) => { pc.push(['purchase', slugs, lang]); coreOrders.unshift({ order: ORD, at: '', paid: false, total: { amount: 1, currency: 'USD' }, items: [{ slug: 'paid-starter', name: 'Paid', tag: 'v1.0.0' }], by: 'market' }); return { ok: true, state: 'awaiting-payer', order: ORD, items: [{ slug: 'paid-starter', name: 'Paid', tag: 'v1.0.0' }], total: { amount: 1, currency: 'USD' }, window: 'w-1' } },
-    order: async (id) => { pc.push(['order', id]); return id === ORD ? { ok: true, order: id, paid, items: [{ slug: 'paid-starter', name: 'Paid', tag: 'v1.0.0' }] } : { ok: false, status: 404, reason: 'unknown order' } },
+    purchase: async (slugs, lang) => { pc.push(['purchase', slugs, lang]); coreOrders.unshift({ order: ORD, at: '', paid: false, total: { amount: 1, currency: 'USD' }, items: [{ slug: 'paid-starter', name: 'Paid', tag: 'v1.0.0' }], by: 'market' }); return { ok: true, state: 'awaiting-payer', order: ORD, items: [{ slug: 'paid-starter', name: 'Paid', tag: 'v1.0.0' }], total: { amount: 1, currency: 'USD' }, window: 'w-1', say: SAY, panel: PANEL } },
+    order: async (id, lang) => { pc.push(['order', id, lang]); return id === ORD ? { ok: true, order: id, paid, status: paid ? 'paid' : status, items: [{ slug: 'paid-starter', name: 'Paid', tag: 'v1.0.0' }], say: paid ? 'Оплата пришла.' : SAY, panel: PANEL } : { ok: false, status: 404, reason: 'unknown order', say: 'Такого заказа нет.' } },
     orders: async () => ({ ok: true, orders: coreOrders.map((o) => ({ ...o, paid })) }),
     install: async (id, slug, again) => { pc.push(['install', id, slug, again]); return { ok: true, state: 'running' } },
     installState: async () => ({ ok: true, state: 'running' }),
   } })
   const aw = await checkout({ consent: true, lang: 'ru' }, node)
   check('a priced cart → awaiting-payer with the order and the total; nothing installed', aw.status === 202 && aw.body.state === 'awaiting-payer' && aw.body.order === ORD && aw.body.total.amount === 1 && !pc.some((c) => c[0] === 'install'), { aw, pc })
+  check('K2: the purchase answer carries the core\'s say and panel', aw.body.say === SAY && aw.body.panel === PANEL, aw.body)
   const c1 = await cartOf({}, node)
   check('the cart reads «awaiting» with its lines locked', c1.body.awaiting?.order === ORD && c1.body.lines[0].locked === true, c1.body)
+  check('K2: after a reload the waiting cart still has the say and the panel', c1.body.awaiting?.say === SAY && c1.body.awaiting?.panel === PANEL, c1.body.awaiting)
+  const open = await confirmPayment({ order: ORD, lang: 'en' }, node)
+  const c1b = await cartOf({}, node)
+  check('K2: an open order keeps the cart waiting, the say comes back, the lang reaches the core', open.body.state === 'awaiting-payer' && open.body.say === SAY && c1b.body.awaiting?.order === ORD && pc.some((c) => c.join() === `order,${ORD},en`), { open, pc })
+  status = 'expired'
   const rm = await cartOf({ action: 'remove', starter: 'paid-starter' }, node)
   check('a locked cart refuses a change', rm.status === 409, rm)
   const twice = await checkout({ consent: true }, node)
@@ -118,6 +127,7 @@ check('an empty cart is refused', empty.status === 400, empty)
   const unknown = await confirmPayment({ order: 'ord-0000000000000000000000bb' }, node)
   check('a bad order id → 400, an unknown one → 404', bad.status === 400 && unknown.status === 404, { bad, unknown })
   await checkout({ consent: true }, node) // the person pays again from the unlocked cart: the same order comes back
+  status = 'open'
   paid = true
   const ok = await confirmPayment({ order: ORD }, node)
   const pu6 = await purchases({}, node)
@@ -129,6 +139,18 @@ check('an empty cart is refused', empty.status === 400, empty)
   use({ repo: freshRepo })
   const pu7 = await purchases({}, node)
   check('a reload reads the core\'s orders: the paid order appears in «Купленные», no install started by itself', pu7.body.purchases.some((x) => x.starter === 'paid-starter') && pc.filter((c) => c[0] === 'install').length === 1, { pu7: pu7.body, pc })
+}
+
+// K2: a refusal of the core keeps its say and panel for the person; its reason stays for the logs only.
+{
+  const r = memoryRepo()
+  use({ repo: r, core: { purchase: async () => ({ ok: false, status: 502, reason: 'store down', say: 'Магазин сейчас не отвечает, попробуйте через минуту.', panel: 'https://core.example/ru' }) } })
+  await r.addCart({ slug: "s1", name: "S1", price_amount: 1, price_currency: "USD", added_at: "" })
+  const lines = await r.cart()
+  if (lines.length) {
+    const f = await checkout({ consent: true }, node)
+    check('K2: the core refused → 502 with its say and panel', f.status === 502 && f.body.say?.startsWith('Магазин') && f.body.panel === 'https://core.example/ru', f)
+  } else check('K2: the refusal sample could not fill a cart (memoryRepo has no putCart)', false, Object.keys(r))
 }
 
 // The exact wire body of the core's purchase door (862-15).

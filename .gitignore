@@ -107,3 +107,4 @@ public/fonts/
 
 # 861-3: the quiz PDF an element reads itself (npm run quiz:pdf) — a copy, never versioned
 development-docs/product/quiz.pdf
+.next-sandbox/

@@ -1,6 +1,7 @@
 "use client"
 // @local — the live part of «Купленные» (steps 3-4, 3-4b, 4-3): what the core confirmed as paid, its install state, «Установить» or «Установить ещё раз»
-// on the same order with no new payment (R-05).
+// on the same order with no new payment (R-05). Step 8: the core starts the install itself once the payment arrives (core step 881-4), so
+// while an install runs this page reads the purchases again every few seconds — stopping when none runs, on leaving, or after 15 minutes.
 import { useCallback, useEffect, useState } from "react"
 import { toast } from "sonner"
 import { marketCall, type Purchase } from "../../../_libs/market"
@@ -21,6 +22,17 @@ export function PurchasesIsland({ lang, words }: { lang: string; words: Purchase
   useEffect(() => {
     void load()
   }, [load])
+
+  const running = state.kind === "ready" && state.purchases.some((p) => p.install?.state === "running")
+  useEffect(() => {
+    if (!running) return
+    const until = Date.now() + 15 * 60_000
+    const timer = setInterval(() => {
+      if (Date.now() > until) return void clearInterval(timer)
+      if (!document.hidden) void load()
+    }, 5_000)
+    return () => clearInterval(timer)
+  }, [running, load])
 
   async function onInstall(p: Purchase) {
     setBusy(true)

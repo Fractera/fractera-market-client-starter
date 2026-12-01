@@ -23,6 +23,7 @@ export type CartWords = {
   gotDone: string
   pending: string
   failed: string
+  openPanel: string
   consent: string
   toPurchases: string
   columns: { n: string; starter: string; author: string; price: string; added: string; actions: string }
@@ -54,8 +55,9 @@ const en: CartWords = {
   unavailable: "The cart did not load. The page itself works — try again later.",
   getting: "Getting…",
   gotDone: "Received. The core is installing it — see «Bought».",
-  pending: "The core has not confirmed it yet:",
-  failed: "It did not work:",
+  pending: "The order is accepted; its confirmation is on the way.",
+  failed: "It did not work. Try again in a minute.",
+  openPanel: "Open the project panel",
   consent: "The starter is delivered at once; there is no refund except where the law requires one.",
   toPurchases: "Bought",
   columns: { n: "No.", starter: "Starter", author: "Author", price: "Price", added: "Added", actions: "Actions" },
@@ -87,8 +89,9 @@ const ru: CartWords = {
   unavailable: "Корзина не загрузилась. Сама страница работает — попробуйте позже.",
   getting: "Получаю…",
   gotDone: "Получено. Ядро устанавливает стартер — смотрите «Купленные».",
-  pending: "Ядро ещё не подтвердило:",
-  failed: "Не получилось:",
+  pending: "Заказ принят, подтверждение в пути.",
+  failed: "Не получилось. Попробуйте ещё раз через минуту.",
+  openPanel: "Открыть панель проекта",
   consent: "Стартер передаётся сразу; возврата нет, кроме случаев, когда этого требует закон",
   toPurchases: "Купленные",
   columns: { n: "№", starter: "Стартер", author: "Автор", price: "Цена", added: "Добавлен", actions: "Действия" },

@@ -5,13 +5,15 @@
 Serves: S-03
 Stage: 1
 
-**Last change:** step 7 closed 2026-11-28 (`steps-done/7.md`): 155f2da, 9a9abe2, ba51e06; live on market.throughsongs.com/ru — five sections, noindex, no console errors at 1440 and 390. Ready for the release v0.1.2 (steps 6 and 7) by the core.
+**Last change:** step 8 closed 2026-12-01 (`steps-done/8.md`, core step 881-4): K1 the cart badge, K2 the core's `say` and the panel link instead of states, K3 the author's page in a frame; proven in the sandbox (`lib/market/sandbox.mjs`) with eyes and the page text, negative control found «pending» on the old island. Pushed to main; the template tag rides in the core's release 881-5.
 
 **Next action:** 6-3 when the slug arrives.
 
 **Queue:** empty. Open in the quiz: Q-01, Q-02 (defaults taken in step 2).
 
 ## The person's latest decisions (verbatim)
+
+- 2026-12-01, Roma through the core (Telegram 2512, 2514–2518, 2527, 2534): the three defects and «Да» — verbatim in `steps-new/8-buying-test-round-1-fixes.md`.
 
 - 2026-11-28, the architect (Telegram 608, 610): the public start page — summarised in `steps-done/7.md`, verbatim in git history of `steps-new/7-the-public-start-page.md`.
 

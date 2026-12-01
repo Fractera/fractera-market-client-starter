@@ -6,7 +6,7 @@ import { useCallback, useEffect, useState, type FormEvent } from "react"
 import { toast } from "sonner"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
 import { Spinner } from "@/components/ui/spinner"
-import { marketCall, type RecommendationRow, type TaskGroup } from "../../../_libs/market"
+import { cartChanged, marketCall, type RecommendationRow, type TaskGroup } from "../../../_libs/market"
 import { RecommendationsView, type Choice } from "./view.client"
 import type { RecommendationsWords } from "./words.i18n"
 
@@ -33,7 +33,7 @@ export function RecommendationsIsland({ lang, words }: { lang: string; words: Re
     setBusy(true)
     const a = await marketCall<{ added: number }>(lang, { op: "search", task: t })
     setBusy(false)
-    if (!a.ok) return void toast.error(`${words.failed} ${a.reason}`)
+    if (!a.ok) return void toast.error(a.say ?? words.failed)
     toast.success(a.body.added ? `${words.found} ${a.body.added}` : words.nothingNew)
     setTask("")
     await load()
@@ -44,8 +44,9 @@ export function RecommendationsIsland({ lang, words }: { lang: string; words: Re
     setBusy(true)
     const a = await marketCall(lang, { op: "choice", row: row.id, action })
     setBusy(false)
-    if (!a.ok) toast.error(`${words.failed} ${a.reason}`)
+    if (!a.ok) toast.error(a.say ?? words.failed)
     await load()
+    cartChanged()
   }
 
   const search = (

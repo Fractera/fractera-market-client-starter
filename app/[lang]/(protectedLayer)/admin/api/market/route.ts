@@ -54,7 +54,7 @@ export async function POST(req: NextRequest) {
       case "cart": return out(await market.cart({ action: input.action, starter: input.starter }, PERSON))
       // Step 6: the consent ticked on the page goes with the purchase; «check» asks the core whether the waiting order is paid.
       case "get": return out(await market.checkout({ consent: input.consent === true, lang }, PERSON))
-      case "check": return out(await market.confirmPayment({ order: input.order }, PERSON))
+      case "check": return out(await market.confirmPayment({ order: input.order, lang }, PERSON))
       case "reinstall": return out(await market.reinstall({ starter: input.starter }, PERSON))
     }
   } catch (e) {

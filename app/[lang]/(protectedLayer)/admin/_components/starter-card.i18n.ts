@@ -14,6 +14,9 @@ export type StarterCardWords = {
   task: string
   askedBy: string
   storePage: string
+  authorPage: string
+  newTab: string
+  frameHint: string
   report: string
 }
 
@@ -32,6 +35,9 @@ const en: StarterCardWords = {
   task: "The task that asked for it",
   askedBy: "asked by",
   storePage: "The starter’s page in the store",
+  authorPage: "The author’s page",
+  newTab: "Open in a new tab",
+  frameHint: "If the page stays blank, it does not allow showing inside — open it in a new tab.",
   report: "The store’s research report",
 }
 
@@ -50,6 +56,9 @@ const ru: StarterCardWords = {
   task: "Задача, для которой подобран",
   askedBy: "просит",
   storePage: "Страница стартера в магазине",
+  authorPage: "Страница автора",
+  newTab: "Открыть в новой вкладке",
+  frameHint: "Если страница пустая, она не разрешает показ внутри — откройте её в новой вкладке.",
   report: "Исследовательский отчёт магазина",
 }
 

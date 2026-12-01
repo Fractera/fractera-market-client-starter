@@ -12,7 +12,10 @@ export type RecommendationRow = {
   source: "fractera" | "lagrix" | string
   /** Lagrix and the stub are simulated today — the row says so (S-03). */
   simulated: boolean
+  /** The author's own public page, exactly as the store gives it (step 8, K3). */
   page: string | null
+  /** The store's own page of the starter — a small second link. */
+  storeUrl?: string | null
   price: Money
   usefulness: number
   /** The store's `whyFits`, kept as JSON text. */
@@ -36,7 +39,7 @@ export type CartLine = { starter: string; name: string; price: Money; added: str
 export type CartData = {
   lines: CartLine[]
   total: Money
-  awaiting?: { order: string; total: Money; at: string } | null
+  awaiting?: { order: string; total: Money; at: string; say?: string; panel?: string } | null
   unpaid?: { order: string; at: string } | null
 }
 
@@ -55,7 +58,9 @@ export type Purchase = {
 /** The one address of this branch's marketplace door — the islands call it only through here. */
 export const marketDoor = (lang: string) => `/${lang}/admin/api/market`
 
-export type DoorAnswer<T> = { ok: true; status: number; body: T } | { ok: false; status: number; reason: string }
+/** `say` and `panel` (step 8, K2): the core's sentence for the person and the project panel's link — the only words of a failure
+ *  that reach the screen; `reason` is kept for the console. */
+export type DoorAnswer<T> = { ok: true; status: number; body: T } | { ok: false; status: number; reason: string; say?: string; panel?: string }
 
 /** A call of the door: GET with `view`, or POST with an `op`. Never throws — a failure is an answer with its reason. */
 export async function marketCall<T>(lang: string, what: { view: string; op?: never } | { op: string; view?: never; [k: string]: unknown }): Promise<DoorAnswer<T>> {
@@ -64,9 +69,15 @@ export async function marketCall<T>(lang: string, what: { view: string; op?: nev
       typeof what.view === "string"
         ? await fetch(`${marketDoor(lang)}?view=${encodeURIComponent(what.view)}`, { cache: "no-store" })
         : await fetch(marketDoor(lang), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(what) })
-    const body = (await r.json().catch(() => null)) as (T & { reason?: string; error?: string }) | null
+    const body = (await r.json().catch(() => null)) as (T & { reason?: string; error?: string; say?: string; panel?: string }) | null
     if (r.ok && body) return { ok: true, status: r.status, body }
-    return { ok: false, status: r.status, reason: body?.reason ?? body?.error ?? `HTTP ${r.status}` }
+    return {
+      ok: false,
+      status: r.status,
+      reason: body?.reason ?? body?.error ?? `HTTP ${r.status}`,
+      ...(body?.say ? { say: body.say } : {}),
+      ...(body?.panel ? { panel: body.panel } : {}),
+    }
   } catch (e) {
     return { ok: false, status: 0, reason: String((e as Error)?.message ?? e) }
   }
@@ -104,3 +115,7 @@ export function priceOrder(prices: Money[], dir: 1 | -1): number[] {
 
 /** The author is Fractera itself — the filter «От Fractera» of the marketplace tables. */
 export const byFractera = (author?: string | null) => (author ?? "").trim().toLowerCase() === "fractera"
+
+/** Step 8 (K1): a cart change on any island tells the cart badge to read the cart again — no reload, no timer. */
+export const CART_CHANGED = "market:cart-changed"
+export const cartChanged = () => window.dispatchEvent(new Event(CART_CHANGED))

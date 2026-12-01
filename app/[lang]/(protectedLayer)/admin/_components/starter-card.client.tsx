@@ -2,7 +2,7 @@
 // @local — the card of one starter, shared by the three marketplace pages of this branch (step 4-4): everything the store gave —
 // name, author, source, price, version once bought, what it can do, why it fits and how useful, the task that asked for it — with the
 // page's own state and actions passed in, and a close. It stands in the right half of `table-detail` or in its phone drawer.
-import type { ReactNode } from "react"
+import { useState, type ReactNode } from "react"
 import { X } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button, buttonVariants } from "@/components/ui/button"
@@ -10,6 +10,7 @@ import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader,
 import { Separator } from "@/components/ui/separator"
 import { Small } from "@/components/ui/typography"
 import { money, when, whyText, type Money, type RecommendationRow } from "../_libs/market"
+import { AuthorPageFrame } from "@/components/market/author-page-frame.client"
 import { starterCardWords } from "./starter-card.i18n"
 
 export type StarterInfo = {
@@ -46,6 +47,9 @@ export function StarterCard({
   const can = a?.description?.trim() ?? ""
   const version = info.version || a?.version || ""
   const report = a?.report ?? null
+  // Step 8 (K3): the author's page is the main link, opened inside the client; the store's page is a small second link.
+  const storeUrl = a?.storeUrl ?? null
+  const [framed, setFramed] = useState(false)
 
   return (
     <Card data-block="scd1a" className="gap-5">
@@ -110,7 +114,12 @@ export function StarterCard({
       <CardFooter data-block="scdbk" className="flex flex-wrap items-center justify-between gap-2">
         <div data-block="scdlk" className="flex flex-col items-start gap-1">
           {page && (
-            <a href={page} target="_blank" rel="noreferrer" className={buttonVariants({ variant: "link", className: "h-auto p-0" })}>
+            <Button variant="link" className="h-auto p-0 font-semibold" onClick={() => setFramed(true)}>
+              {w.authorPage}
+            </Button>
+          )}
+          {storeUrl && storeUrl !== page && (
+            <a href={storeUrl} target="_blank" rel="noopener" className={buttonVariants({ variant: "link", size: "sm", className: "h-auto p-0 text-xs text-muted-foreground" })}>
               {w.storePage} ↗
             </a>
           )}
@@ -122,6 +131,9 @@ export function StarterCard({
         </div>
         {actions && <div data-block="scdcl" className="flex flex-wrap items-center gap-1">{actions}</div>}
       </CardFooter>
+      {page && (
+        <AuthorPageFrame url={page} title={info.name} open={framed} onOpenChange={setFramed} words={{ newTab: w.newTab, hint: w.frameHint }} />
+      )}
     </Card>
   )
 }

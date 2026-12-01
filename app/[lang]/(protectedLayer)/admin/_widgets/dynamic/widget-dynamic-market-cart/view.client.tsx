@@ -6,7 +6,7 @@
 // unchecked at the start; a priced cart becomes «Ждём оплату» (the payer's window is the core's), its lines locked until the check.
 import { useEffect, useState } from "react"
 import { useQueryParam } from "../../../_libs/deep-link"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Field, FieldLabel } from "@/components/ui/field"
 import { EmptyState } from "@/components/ui/empty-state"
@@ -138,11 +138,18 @@ function CartTable({
                 {words.order} <span className="font-mono">{awaiting.order}</span> · {words.total} {money(awaiting.total, lang, words.free)}
               </span>
             </div>
-            <Button variant="outline" disabled={!onCheck} onClick={() => onCheck?.(awaiting.order)}>
-              {words.check}
-            </Button>
+            <div data-block="ctaw5" className="flex flex-wrap items-center gap-2">
+              {awaiting.panel && (
+                <a className={buttonVariants({ variant: "default" })} href={awaiting.panel} target="_blank" rel="noopener">
+                  {words.openPanel}
+                </a>
+              )}
+              <Button variant="outline" disabled={!onCheck} onClick={() => onCheck?.(awaiting.order)}>
+                {words.check}
+              </Button>
+            </div>
           </div>
-          <p data-block="ctaw4" className="text-xs text-pretty text-muted-foreground">{words.awaitingHint}</p>
+          <p data-block="ctaw4" className="text-sm text-pretty text-foreground">{awaiting.say ?? words.awaitingHint}</p>
         </div>
       ) : (
         <div data-block="kw7o6" className="flex flex-col gap-4 rounded-lg border border-border bg-muted/40 p-4" data-cart-state="open">

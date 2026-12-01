@@ -4,6 +4,8 @@ import { accessGateUi } from "@/components/auth/access-gate.i18n"
 import { appDialogUi } from "@/components/dialog/app-dialog.i18n"
 import { accountLabels } from "@/components/menu/account/account-menu.i18n"
 import { FlowRail } from "../_components/flow-rail.server"
+import { MarketCartBadge } from "./_components/cart-badge.client"
+import { cartBadgeWords } from "./_components/cart-badge.i18n"
 
 // Замок ветки «admin»: пускает роли категории (lib/roles.ts → PROTECTED_GROUP_ROLES.admin). Ребёнок сужает доступ ролями
 // из своего meta.json — второй замок ставит ./[slug] (lib/branch-page.tsx).
@@ -15,6 +17,8 @@ export default async function Layout(
     <AccessGate roles={PROTECTED_GROUP_ROLES.admin} lang={lang} ui={accessGateUi(lang)} dialogUi={appDialogUi(lang)}>
       <FlowRail group="admin" label={accountLabels(lang).groupAdmin} />
       {children}
+      {/* Step 8 (K1): the cart badge on every page of the marketplace client. */}
+      <MarketCartBadge lang={lang} words={cartBadgeWords(lang)} />
     </AccessGate>
   )
 }
