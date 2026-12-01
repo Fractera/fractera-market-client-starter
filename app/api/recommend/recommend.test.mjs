@@ -53,11 +53,15 @@ const after = await list({ task: 'публиковать посты' }, node)
 check('after clear the row is «kept», not «cart»', after.body.tasks[0].rows[0].status === 'kept', after.body)
 
 // The free path (3-4b): the cart → purchase → order → install; «bought» only after the core says paid.
+const k8none = await cartOf({}, node)
+check('K8 negative: an empty cart with no paid order carries no «paid»', k8none.body.lines.length === 0 && !k8none.body.paid, k8none.body)
 await cart({ action: 'add', starter: 'fractera-test-post-starter' }, node)
 const nc = await checkout({}, node)
 check('no consent ticked → 400, nothing sent to the core', nc.status === 400 && nc.body.error === 'consent_required' && !calls.some((c) => c[0] === 'purchase'), nc)
 const g = await checkout({ consent: true }, node)
 check('a free cart → paid, installed, order kept', g.status === 200 && g.body.state === 'paid' && calls.map((c) => c[0]).join() === 'purchase,order,install', { g, calls })
+const k8 = await cartOf({}, node)
+check('K8: the cart emptied by a paid order carries that order for «Перейти в Купленные»', k8.body.lines.length === 0 && k8.body.paid?.order === g.body.orders[0], k8.body)
 const pu = await purchases({}, node)
 check('install sent the order and the starter, not «again»', calls.find((c) => c[0] === 'install')?.slice(1).join() === 'ord-000000000000000000000001,fractera-test-post-starter,false', calls)
 check('«Купленные» shows it with its version; a running install is asked once and settles «installed» with its element and address', pu.body.purchases.length === 1 && pu.body.purchases[0].version === 'v0.1.0' && pu.body.purchases[0].install.state === 'installed' && pu.body.purchases[0].install.element?.id === 'test-post' && pu.body.purchases[0].install.element?.address === 'https://test-post.example.org', pu.body)
@@ -85,6 +89,7 @@ fakeCore.installState = async (id, slug) => { calls.push(['state', id, slug]); r
 const pu3 = await purchases({}, node)
 const was = pu3.body.purchases.find((x) => x.starter === 'fractera-test-post-starter')
 check('a failed purchase is asked again on read and turns «installed» with its element', was.install.state === 'installed' && was.install.element?.id === 'mpso1' && was.install.reason === null && calls.at(-1).join() === 'state,ord-000000000000000000000001,fractera-test-post-starter', was)
+
 fakeCore.install = async (id, slug, again) => { calls.push(['install', id, slug, again]); return { ok: true, state: 'running' } }
 const empty = await checkout({ consent: true }, node)
 check('an empty cart is refused', empty.status === 400, empty)

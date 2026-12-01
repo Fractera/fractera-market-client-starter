@@ -28,6 +28,8 @@ export type CartWords = {
   installsItself: string
   consent: string
   toPurchases: string
+  goToPurchases: string
+  paidHere: string
   columns: { n: string; starter: string; author: string; price: string; added: string; actions: string }
   onlyFree: string
   onlyFractera: string
@@ -64,6 +66,8 @@ const en: CartWords = {
   installsItself: "After the payment the starter installs itself.",
   consent: "The starter is delivered at once; there is no refund except where the law requires one.",
   toPurchases: "Bought",
+  goToPurchases: "Go to «Bought»",
+  paidHere: "The payment arrived. The starter is in «Bought» and installs itself.",
   columns: { n: "No.", starter: "Starter", author: "Author", price: "Price", added: "Added", actions: "Actions" },
   onlyFree: "Free",
   onlyFractera: "By Fractera",
@@ -100,6 +104,8 @@ const ru: CartWords = {
   installsItself: "После оплаты стартер установится сам.",
   consent: "Стартер передаётся сразу; возврата нет, кроме случаев, когда этого требует закон",
   toPurchases: "Купленные",
+  goToPurchases: "Перейти в Купленные",
+  paidHere: "Оплата пришла. Стартер — в «Купленных», он установится сам.",
   columns: { n: "№", starter: "Стартер", author: "Автор", price: "Цена", added: "Добавлен", actions: "Действия" },
   onlyFree: "Бесплатные",
   onlyFractera: "От Fractera",

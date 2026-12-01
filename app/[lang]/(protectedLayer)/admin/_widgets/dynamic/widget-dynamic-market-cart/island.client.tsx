@@ -12,7 +12,7 @@ import { CartView } from "./view.client"
 import type { CartWords } from "./words.i18n"
 
 type State = { kind: "loading" } | { kind: "unavailable" } | { kind: "ready"; cart: CartData }
-type Answer = { state?: string; order?: string; say?: string; panel?: string; checkoutUrl?: string }
+type Answer = { state?: string; order?: string; orders?: string[]; say?: string; panel?: string; checkoutUrl?: string }
 
 const POLL_MS = 5_000
 const POLL_FOR_MS = 15 * 60_000
@@ -20,6 +20,7 @@ const POLL_FOR_MS = 15 * 60_000
 export function CartIsland({ lang, words }: { lang: string; words: CartWords }) {
   const [state, setState] = useState<State>({ kind: "loading" })
   const [busy, setBusy] = useState(false)
+  const [paidSay, setPaidSay] = useState<string | undefined>(undefined)
   const router = useRouter()
 
   const load = useCallback(async () => {
@@ -31,15 +32,19 @@ export function CartIsland({ lang, words }: { lang: string; words: CartWords }) 
     void load()
   }, [load])
 
-  const toBought = { action: { label: words.toPurchases, onClick: () => router.push(`/${lang}/admin/purchases`) } }
+  const toBought = (order?: string) => ({
+    action: { label: words.toPurchases, onClick: () => router.push(`/${lang}/admin/purchases${order ? `?order=${encodeURIComponent(order)}` : ""}`) },
+  })
   const panelAction = (panel?: string) =>
     panel ? { action: { label: words.openPanel, onClick: () => window.open(panel, "_blank", "noopener") } } : undefined
 
   /** One sentence for the person: the core's `say` first, this widget's own words when the core gave none. */
   function tell(op: string, a: Answer) {
     const s = a.state
-    if (s === "paid") toast.success(a.say ?? (op === "check" ? words.paidDone : words.gotDone), toBought)
-    else if (s === "already-ordered") toast.success(a.say ?? words.alreadyBought, toBought)
+    if (s === "paid" && a.say) setPaidSay(a.say)
+    const order = a.order ?? a.orders?.[0]
+    if (s === "paid") toast.success(a.say ?? (op === "check" ? words.paidDone : words.gotDone), toBought(order))
+    else if (s === "already-ordered") toast.success(a.say ?? words.alreadyBought, toBought(order))
     // Step 9 (K6): the toast's button is pressed by the person, so its new tab is never blocked; the same link stands in the cart.
     else if (s === "awaiting-payer" && a.checkoutUrl) {
       const url = a.checkoutUrl
@@ -98,6 +103,7 @@ export function CartIsland({ lang, words }: { lang: string; words: CartWords }) 
       lang={lang}
       words={words}
       state={state}
+      paidSay={paidSay}
       onRemove={busy ? undefined : (l: CartLine) => act({ op: "cart", action: "remove", starter: l.starter })}
       onClear={busy ? undefined : () => act({ op: "cart", action: "clear" })}
       onGet={busy ? undefined : (consent: boolean) => act({ op: "get", consent })}

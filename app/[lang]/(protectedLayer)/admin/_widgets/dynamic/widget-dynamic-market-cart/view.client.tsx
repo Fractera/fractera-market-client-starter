@@ -4,6 +4,7 @@
 // name opens the starter's card beside the table (`table-detail`: Resizable, a drawer on a phone) — the same layout as the
 // recommendations (the architect, Telegram 1655). Step 6: one button — «Получить» (free) or «Оплатить» (priced) — under the consent,
 // unchecked at the start; a priced cart becomes «Ждём оплату» (the payer's window is the core's), its lines locked until the check.
+import Link from "next/link"
 import { useEffect, useState } from "react"
 import { useQueryParam } from "../../../_libs/deep-link"
 import { Button, buttonVariants } from "@/components/ui/button"
@@ -30,10 +31,13 @@ export function CartView({
   onClear,
   onGet,
   onCheck,
+  paidSay,
 }: {
   lang: string
   words: CartWords
   state?: State
+  /** The core's `say` of the order just paid on this page (K8); without it the widget's own words. */
+  paidSay?: string
   onRemove?: (line: CartLine) => void
   onClear?: () => void
   onGet?: (consent: boolean) => void
@@ -41,6 +45,21 @@ export function CartView({
 }) {
   if (state.kind === "loading") return <CartSkeleton label={words.loading} />
   if (state.kind === "unavailable") return <CartSkeleton label={words.unavailable} />
+  // Step 10 (K8): the cart emptied by a paid order leads to «Купленные» with that order in view; a plain empty cart has no such button.
+  const paid = state.cart.paid
+  if (state.cart.lines.length === 0 && paid)
+    return (
+      <EmptyState
+        data-block="cpd1k"
+        data-cart-state="paid"
+        title={paidSay ?? words.paidHere}
+        action={
+          <Link data-block="cpd2m" href={`/${lang}/admin/purchases?order=${encodeURIComponent(paid.order)}`} className={buttonVariants({ variant: "default" })}>
+            {words.goToPurchases}
+          </Link>
+        }
+      />
+    )
   if (state.cart.lines.length === 0) return <EmptyState data-block="shdna" title={words.empty} hint={words.emptyHint} />
   return <CartTable lang={lang} words={words} cart={state.cart} onRemove={onRemove} onClear={onClear} onGet={onGet} onCheck={onCheck} />
 }

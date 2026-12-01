@@ -45,6 +45,8 @@ export type CartData = {
   /** `checkoutUrl` (step 9): the core's link to Stripe's checkout page for this order. */
   awaiting?: { order: string; total: Money; at: string; say?: string; panel?: string; checkoutUrl?: string } | null
   unpaid?: { order: string; at: string } | null
+  /** Step 10 (K8): the latest order is paid and the cart is empty — the cart leads to «Купленные?order=<id>». */
+  paid?: { order: string; at: string } | null
 }
 
 export type Install = { state: string; reason: string | null; element?: { id: string; address: string | null } | null }
