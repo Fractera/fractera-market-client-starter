@@ -5,7 +5,7 @@
 Serves: S-03
 Stage: 1
 
-**Last change:** step 8 closed 2026-12-01 (`steps-done/8.md`, core step 881-4): K1 the cart badge, K2 the core's `say` and the panel link instead of states, K3 the author's page in a frame; proven in the sandbox (`lib/market/sandbox.mjs`) with eyes and the page text, negative control found «pending» on the old island. Pushed to main; the template tag rides in the core's release 881-5.
+**Last change:** step 8 closed 2026-12-01 (`steps-done/8.md`, core step 881-4): K1 the cart badge, K2 the core's `say` and the panel link instead of states, K3 the author's page in a frame; proven in the sandbox (`lib/market/sandbox.mjs`) with eyes and the page text, negative control found «pending» on the old island. Reopened the same day for Roma's remarks (5), (6) (Telegram 2545): a held starter marked «Уже куплен» in the list, its orange disabled «Уже куплен» in the panel; closed again. The push of 0c46907 failed (no GitHub repository connected) — the core decides; no push for the reopen, the template tag rides in the core's release 881-5.
 
 **Next action:** 6-3 when the slug arrives.
 

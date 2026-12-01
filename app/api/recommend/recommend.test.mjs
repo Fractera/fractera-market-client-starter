@@ -4,7 +4,7 @@ import { handle as choice } from '../choice/choice.mjs'
 import { handle as cart } from '../cart/cart.mjs'
 import { handle as history } from '../history/history.mjs'
 import { handle as list } from '../recommendations/recommendations.mjs'
-import { use, checkout, purchases, reinstall, confirmPayment, cart as cartOf } from '../../../lib/market/market.mjs'
+import { use, checkout, purchases, reinstall, confirmPayment, cart as cartOf, recommendations as recommendationsOf } from '../../../lib/market/market.mjs'
 import { memoryRepo } from '../../../lib/market/repo.mjs'
 import { stubSearch as search, install as coreInstall, installState as coreInstallState, purchase as corePurchase } from '../../../lib/market/store.mjs'
 
@@ -151,6 +151,34 @@ check('an empty cart is refused', empty.status === 400, empty)
     const f = await checkout({ consent: true }, node)
     check('K2: the core refused → 502 with its say and panel', f.status === 502 && f.body.say?.startsWith('Магазин') && f.body.panel === 'https://core.example/ru', f)
   } else check('K2: the refusal sample could not fill a cart (memoryRepo has no putCart)', false, Object.keys(r))
+}
+
+// Step 8 (Roma, Telegram 2545): a starter this project holds — paid in the core while nobody had the page open — is marked in the
+// list, never offered as new; a never-bought one keeps no mark (the negative sample).
+{
+  const r = memoryRepo()
+  const ORD = 'ord-0000000000000000000000cc'
+  const row = (id, slug) => ({ id, task: 'held task', element: 'market', slug, name: slug, source: 'fractera', simulated: false, page: null, description: null,
+    price_amount: 1, price_currency: 'USD', usefulness: 0.5, why: '{}', bought: false, status: 'waiting', created_at: '', updated_at: '', author: '', version: '', report: null })
+  await r.putRow(row('r-held', 'held-starter'))
+  await r.putRow(row('r-new', 'new-starter'))
+  const items = [{ slug: 'held-starter', name: 'Held', tag: 'v1.0.0' }]
+  use({ repo: r, core: {
+    orders: async () => ({ ok: true, orders: [{ order: ORD, paid: true, items }] }),
+    order: async (id) => ({ ok: true, order: id, paid: true, status: 'paid', items }),
+    install: async () => ({ ok: true, state: 'running' }),
+    installState: async () => ({ ok: true, state: 'none' }),
+  } })
+  const l1 = await recommendationsOf({}, { kind: 'architect' })
+  const all1 = l1.body.tasks.flatMap((t) => t.rows)
+  const held1 = all1.find((x) => x.starter === 'held-starter')
+  const new1 = all1.find((x) => x.starter === 'new-starter')
+  check('a starter paid in the core shows in the list marked bought, not installed yet', held1?.bought === true && held1.installed === false, all1)
+  check('negative: a never-bought starter keeps no mark and stays waiting', new1?.bought === false && new1.status === 'waiting', new1)
+  const pu = (await r.purchases()).find((x) => x.slug === 'held-starter')
+  await r.putPurchase({ ...pu, install_state: 'installed', install_reason: '{"id":"held","address":null}' })
+  const held2 = (await recommendationsOf({}, { kind: 'architect' })).body.tasks.flatMap((t) => t.rows).find((x) => x.starter === 'held-starter')
+  check('once the core installed it, the row says installed', held2?.bought === true && held2.installed === true, held2)
 }
 
 // The exact wire body of the core's purchase door (862-15).

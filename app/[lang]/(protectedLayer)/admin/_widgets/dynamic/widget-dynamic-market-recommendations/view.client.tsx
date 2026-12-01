@@ -224,15 +224,25 @@ function Row({
   )
 }
 
+// Step 8 (Roma, Telegram 2545): a starter this project already holds is never offered as new — the mark «Уже куплен» (and «установлен»
+// when the core said so) in the `warning` token, the orange of this element's theme.
+const HELD = "border-warning/60 bg-warning/10 text-warning"
+
 function RowState({ words, row }: { words: RecommendationsWords; row: RecommendationRow }) {
   const inCart = row.status === "cart"
   return (
     <>
-      <Badge data-block="rv9ai" variant={inCart ? "default" : row.status === "kept" ? "secondary" : "outline"}>
-        {words.status[row.status]}
-      </Badge>
+      {row.bought ? (
+        <Badge data-block="rv9ah" variant="outline" className={HELD} data-held="bought">
+          {row.installed ? words.boughtInstalled : words.boughtMark}
+        </Badge>
+      ) : (
+        <Badge data-block="rv9ai" variant={inCart ? "default" : row.status === "kept" ? "secondary" : "outline"}>
+          {words.status[row.status as keyof RecommendationsWords["status"]] ?? row.status}
+        </Badge>
+      )}
       <span className="text-xs tabular-nums text-muted-foreground">
-        {words.usefulness} {Math.round(row.usefulness * 100)}%{row.bought && <> · {words.bought}</>}
+        {words.usefulness} {Math.round(row.usefulness * 100)}%
       </span>
     </>
   )
@@ -249,6 +259,13 @@ function RowActions({
 }) {
   const inCart = row.status === "cart"
   const off = !onChoice
+  // A held starter: one orange disabled button «Уже куплен» in place of keep · delete · «В корзину» (Roma, Telegram 2545).
+  if (row.bought)
+    return (
+      <Button size="sm" variant="outline" disabled data-held="bought" className={`${HELD} disabled:opacity-100`}>
+        {words.boughtButton}
+      </Button>
+    )
   return (
     <>
       <Button size="sm" variant="ghost" disabled={off || row.status === "kept"} onClick={() => onChoice?.(row, "keep")}>

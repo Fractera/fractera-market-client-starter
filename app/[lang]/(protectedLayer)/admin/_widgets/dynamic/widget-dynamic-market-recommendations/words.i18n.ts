@@ -12,6 +12,9 @@ export type RecommendationsWords = {
   toCart: string
   inCart: string
   bought: string
+  boughtMark: string
+  boughtInstalled: string
+  boughtButton: string
   open: string
   loading: string
   empty: string
@@ -47,6 +50,9 @@ const en: RecommendationsWords = {
   toCart: "To the cart",
   inCart: "In the cart",
   bought: "already bought",
+  boughtMark: "Already bought",
+  boughtInstalled: "Already bought · installed",
+  boughtButton: "Already bought",
   open: "Open the starter’s page",
   loading: "Loading the recommendations…",
   empty: "No recommendations yet",
@@ -82,6 +88,9 @@ const ru: RecommendationsWords = {
   toCart: "В корзину",
   inCart: "В корзине",
   bought: "уже куплен",
+  boughtMark: "Уже куплен",
+  boughtInstalled: "Уже куплен · установлен",
+  boughtButton: "Уже куплен",
   open: "Открыть страницу стартера",
   loading: "Загружаю рекомендации…",
   empty: "Рекомендаций пока нет",

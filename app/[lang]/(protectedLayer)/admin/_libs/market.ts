@@ -21,7 +21,10 @@ export type RecommendationRow = {
   /** The store's `whyFits`, kept as JSON text. */
   why: string
   bought: boolean
-  status: "waiting" | "kept" | "cart"
+  /** `bought` (step 8): a row of a starter this project holds, kept in the list with its mark. */
+  status: "waiting" | "kept" | "cart" | "bought"
+  /** The core installed this starter as an element (step 8). */
+  installed?: boolean
   time: string
   author?: string
   /** The store's description of the starter: what it can do. */
