@@ -598,6 +598,7 @@
         ]
       },
       "usedBy": [
+        "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-market-purchases/island.client.tsx",
         "components/ai-elements/confirmation.tsx"
       ]
     },
@@ -690,6 +691,7 @@
         "app/[lang]/(protectedLayer)/admin/_components/design-editors/preset-field.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_components/starter-card.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-market-cart/view.client.tsx",
+        "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-market-purchases/island.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-market-purchases/view.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-market-recommendations/view.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-site-settings/combo-field.client.tsx",
@@ -1400,6 +1402,7 @@
         ]
       },
       "usedBy": [
+        "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-market-purchases/island.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-market-recommendations/island.client.tsx",
         "components/ai-elements/prompt-input.tsx"
       ]

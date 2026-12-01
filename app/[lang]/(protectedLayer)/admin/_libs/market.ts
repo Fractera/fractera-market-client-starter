@@ -42,7 +42,8 @@ export type CartLine = { starter: string; name: string; price: Money; added: str
 export type CartData = {
   lines: CartLine[]
   total: Money
-  awaiting?: { order: string; total: Money; at: string; say?: string; panel?: string } | null
+  /** `checkoutUrl` (step 9): the core's link to Stripe's checkout page for this order. */
+  awaiting?: { order: string; total: Money; at: string; say?: string; panel?: string; checkoutUrl?: string } | null
   unpaid?: { order: string; at: string } | null
 }
 
@@ -54,6 +55,8 @@ export type Purchase = {
   author: string
   page: string | null
   time: string
+  /** The order it was bought by (step 9: the return from Stripe follows that order's install). */
+  order?: string
   install?: Install
   about?: RecommendationRow | null
 }

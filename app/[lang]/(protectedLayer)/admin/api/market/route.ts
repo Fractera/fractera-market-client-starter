@@ -53,12 +53,22 @@ export async function POST(req: NextRequest) {
       case "choice": return out(await market.choice({ row: input.row, action: input.action }, PERSON))
       case "cart": return out(await market.cart({ action: input.action, starter: input.starter }, PERSON))
       // Step 6: the consent ticked on the page goes with the purchase; «check» asks the core whether the waiting order is paid.
-      case "get": return out(await market.checkout({ consent: input.consent === true, lang }, PERSON))
+      // Step 9 (K6): «Вернуться в проект» from Stripe leads to «Купленные» on the host the person came by (https only; the core checks it).
+      case "get": {
+        const returnUrl = market.purchasesReturnUrl({
+          host: req.headers.get("x-forwarded-host") ?? req.headers.get("host"),
+          proto: req.headers.get("x-forwarded-proto") ?? req.nextUrl.protocol.replace(":", ""),
+          lang,
+        })
+        return out(await market.checkout({ consent: input.consent === true, lang, returnUrl }, PERSON))
+      }
       case "check": return out(await market.confirmPayment({ order: input.order, lang }, PERSON))
+      // Step 9: the person came back from Stripe to «Купленные?order=…» — one question about that order, no install started here.
+      case "arrive": return out(await market.arrive({ order: input.order, lang }, PERSON))
       case "reinstall": return out(await market.reinstall({ starter: input.starter }, PERSON))
     }
   } catch (e) {
     return out({ status: 503, body: { error: "unavailable", reason: String((e as Error)?.message ?? e).slice(0, 200) } })
   }
-  return out({ status: 400, body: { error: "bad_request", reason: "op: search | choice | cart | get | check | reinstall" } })
+  return out({ status: 400, body: { error: "bad_request", reason: "op: search | choice | cart | get | check | arrive | reinstall" } })
 }

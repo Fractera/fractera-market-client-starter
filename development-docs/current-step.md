@@ -2,6 +2,8 @@
 
 **Active step:** 6 — the paid purchase (`steps-new/6-the-paid-purchase.md`): 6-3 (the live paid path) waits for the store's priced test starter slug.
 
+**Step 9 closed** 2026-12-01 (`steps-done/9.md`, core step 881-6, K6; Roma's «Да», Telegram 2557): «Оплатить» sends `returnUrl` and shows «Оплатить в Stripe» with «После оплаты стартер установится сам»; «Купленные?order=…» asks the core once on arrival and follows the install. No push, no tag — the core's release.
+
 Serves: S-03
 Stage: 1
 

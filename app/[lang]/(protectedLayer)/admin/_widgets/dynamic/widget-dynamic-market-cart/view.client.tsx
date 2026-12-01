@@ -139,10 +139,17 @@ function CartTable({
               </span>
             </div>
             <div data-block="ctaw5" className="flex flex-wrap items-center gap-2">
-              {awaiting.panel && (
-                <a className={buttonVariants({ variant: "default" })} href={awaiting.panel} target="_blank" rel="noopener">
-                  {words.openPanel}
+              {/* Step 9 (K6): the way to Stripe is a plain link the person presses — a popup blocker never stands in it. */}
+              {awaiting.checkoutUrl ? (
+                <a className={buttonVariants({ variant: "default", size: "lg" })} href={awaiting.checkoutUrl} target="_blank" rel="noopener" data-pay="stripe">
+                  {words.payInStripe}
                 </a>
+              ) : (
+                awaiting.panel && (
+                  <a className={buttonVariants({ variant: "default" })} href={awaiting.panel} target="_blank" rel="noopener">
+                    {words.openPanel}
+                  </a>
+                )
               )}
               <Button variant="outline" disabled={!onCheck} onClick={() => onCheck?.(awaiting.order)}>
                 {words.check}
@@ -150,6 +157,7 @@ function CartTable({
             </div>
           </div>
           <p data-block="ctaw4" className="text-sm text-pretty text-foreground">{awaiting.say ?? words.awaitingHint}</p>
+          {awaiting.checkoutUrl && <p data-block="ctaw6" className="text-sm font-medium text-pretty text-foreground">{words.installsItself}</p>}
         </div>
       ) : (
         <div data-block="kw7o6" className="flex flex-col gap-4 rounded-lg border border-border bg-muted/40 p-4" data-cart-state="open">

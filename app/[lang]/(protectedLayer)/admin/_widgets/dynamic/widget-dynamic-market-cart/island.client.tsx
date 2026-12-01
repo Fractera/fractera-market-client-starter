@@ -12,7 +12,7 @@ import { CartView } from "./view.client"
 import type { CartWords } from "./words.i18n"
 
 type State = { kind: "loading" } | { kind: "unavailable" } | { kind: "ready"; cart: CartData }
-type Answer = { state?: string; order?: string; say?: string; panel?: string }
+type Answer = { state?: string; order?: string; say?: string; panel?: string; checkoutUrl?: string }
 
 const POLL_MS = 5_000
 const POLL_FOR_MS = 15 * 60_000
@@ -40,7 +40,14 @@ export function CartIsland({ lang, words }: { lang: string; words: CartWords }) 
     const s = a.state
     if (s === "paid") toast.success(a.say ?? (op === "check" ? words.paidDone : words.gotDone), toBought)
     else if (s === "already-ordered") toast.success(a.say ?? words.alreadyBought, toBought)
-    else if (s === "awaiting-payer") toast.message(a.say ?? words.awaiting, panelAction(a.panel))
+    // Step 9 (K6): the toast's button is pressed by the person, so its new tab is never blocked; the same link stands in the cart.
+    else if (s === "awaiting-payer" && a.checkoutUrl) {
+      const url = a.checkoutUrl
+      toast.message(a.say ?? words.awaiting, {
+        description: words.installsItself,
+        action: { label: words.payInStripe, onClick: () => window.open(url, "_blank", "noopener") },
+      })
+    } else if (s === "awaiting-payer") toast.message(a.say ?? words.awaiting, panelAction(a.panel))
     else if (s === "unpaid") toast.message(a.say ?? words.stillUnpaid)
     else toast.message(a.say ?? words.pending)
   }

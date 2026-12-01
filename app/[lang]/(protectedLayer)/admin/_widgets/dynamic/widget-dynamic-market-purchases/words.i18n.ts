@@ -16,6 +16,17 @@ export type PurchasesWords = {
   /** One line under a state that is not «installed» — in place of the core's own reason. */
   hint: Record<string, string>
   installStarted: string
+  /** Step 9: the return from Stripe to this page with `?order=…`. */
+  arrival: {
+    checking: string
+    paidInstalling: string
+    paidInstalled: string
+    paidFailed: string
+    waiting: string
+    unpaid: string
+    check: string
+    payInStripe: string
+  }
   failed: string
   notStarted: string
   columns: { n: string; starter: string; author: string; version: string; got: string; state: string; actions: string }
@@ -39,12 +50,22 @@ const en: PurchasesWords = {
   state: { none: "Not installed", running: "Installing", started: "Installing", installing: "Installing", installed: "Installed", done: "Installed", failed: "Install failed" },
   hint: {
     none: "Bought, not installed yet — press «Install».",
-    running: "The core is installing it — reload the page to see the result.",
-    started: "The core is installing it — reload the page to see the result.",
-    installing: "The core is installing it — reload the page to see the result.",
+    running: "The core is installing it — this page updates by itself.",
+    started: "The core is installing it — this page updates by itself.",
+    installing: "The core is installing it — this page updates by itself.",
     failed: "The core could not install it. Press «Install» to try again — no new payment.",
   },
-  installStarted: "The core started the install — no new payment. Reload the page to see the result.",
+  installStarted: "The core started the install — no new payment. This page follows it.",
+  arrival: {
+    checking: "Checking the payment of your order…",
+    paidInstalling: "The payment arrived. The starter is being installed — this page follows it.",
+    paidInstalled: "The payment arrived and the starter is installed.",
+    paidFailed: "The payment arrived, but the install failed. Press «Install» on its row — no new payment.",
+    waiting: "The payment has not arrived yet.",
+    unpaid: "This order was not paid. The cart is open again.",
+    check: "Check the payment",
+    payInStripe: "Pay in Stripe",
+  },
   failed: "It did not work:",
   notStarted: "The install did not start. Try again in a minute.",
   columns: { n: "No.", starter: "Starter", author: "Author", version: "Version", got: "Bought", state: "State", actions: "Actions" },
@@ -68,12 +89,22 @@ const ru: PurchasesWords = {
   state: { none: "Не установлен", running: "Устанавливается", started: "Устанавливается", installing: "Устанавливается", installed: "Установлен", done: "Установлен", failed: "Установка не удалась" },
   hint: {
     none: "Куплен, но ещё не установлен — нажмите «Установить».",
-    running: "Ядро устанавливает стартер — обновите страницу, чтобы увидеть итог.",
-    started: "Ядро устанавливает стартер — обновите страницу, чтобы увидеть итог.",
-    installing: "Ядро устанавливает стартер — обновите страницу, чтобы увидеть итог.",
+    running: "Ядро устанавливает стартер — страница обновится сама.",
+    started: "Ядро устанавливает стартер — страница обновится сама.",
+    installing: "Ядро устанавливает стартер — страница обновится сама.",
     failed: "Ядро не смогло установить стартер. Нажмите «Установить», чтобы попробовать снова, — без новой оплаты.",
   },
-  installStarted: "Ядро начало установку — без новой оплаты. Обновите страницу, чтобы увидеть итог.",
+  installStarted: "Ядро начало установку — без новой оплаты. Страница следит за ней сама.",
+  arrival: {
+    checking: "Проверяю оплату вашего заказа…",
+    paidInstalling: "Оплата пришла. Стартер устанавливается — страница следит за этим сама.",
+    paidInstalled: "Оплата пришла, стартер установлен.",
+    paidFailed: "Оплата пришла, но установка не удалась. Нажмите «Установить» в его строке — без новой оплаты.",
+    waiting: "Оплата пока не пришла.",
+    unpaid: "Этот заказ не оплачен. Корзина снова открыта.",
+    check: "Проверить оплату",
+    payInStripe: "Оплатить в Stripe",
+  },
   failed: "Не получилось:",
   notStarted: "Установка не началась. Попробуйте ещё раз через минуту.",
   columns: { n: "№", starter: "Стартер", author: "Автор", version: "Версия", got: "Куплен", state: "Состояние", actions: "Действия" },

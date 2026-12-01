@@ -4,7 +4,7 @@ import { handle as choice } from '../choice/choice.mjs'
 import { handle as cart } from '../cart/cart.mjs'
 import { handle as history } from '../history/history.mjs'
 import { handle as list } from '../recommendations/recommendations.mjs'
-import { use, checkout, purchases, reinstall, confirmPayment, cart as cartOf, recommendations as recommendationsOf } from '../../../lib/market/market.mjs'
+import { use, checkout, purchases, reinstall, confirmPayment, cart as cartOf, recommendations as recommendationsOf, arrive, purchasesReturnUrl } from '../../../lib/market/market.mjs'
 import { memoryRepo } from '../../../lib/market/repo.mjs'
 import { stubSearch as search, install as coreInstall, installState as coreInstallState, purchase as corePurchase } from '../../../lib/market/store.mjs'
 
@@ -181,6 +181,38 @@ check('an empty cart is refused', empty.status === 400, empty)
   check('once the core installed it, the row says installed', held2?.bought === true && held2.installed === true, held2)
 }
 
+// Step 9 (K6): the way to Stripe and back.
+{
+  check('returnUrl: https on the host the person came by → «Купленные» in their language', purchasesReturnUrl({ host: 'market.example.org', proto: 'https', lang: 'ru' }) === 'https://market.example.org/ru/admin/purchases')
+  check('returnUrl: plain http (this computer) or a strange host → none', purchasesReturnUrl({ host: 'localhost:24697', proto: 'http', lang: 'ru' }) === null && purchasesReturnUrl({ host: 'a b', proto: 'https', lang: 'en' }) === null)
+  const r = memoryRepo()
+  await r.addCart({ slug: 'paid-starter', name: 'Paid', price_amount: 1, price_currency: 'USD', added_at: '' })
+  const ORD = 'ord-0000000000000000000000dd'
+  const seen = []
+  let paid = false
+  const items = [{ slug: 'paid-starter', name: 'Paid', tag: 'v1.0.0' }]
+  use({ repo: r, core: {
+    purchase: async (slugs, lang, returnUrl) => { seen.push(['purchase', returnUrl]); return { ok: true, state: 'awaiting-payer', order: ORD, total: { amount: 1, currency: 'USD' }, checkoutUrl: 'https://checkout.stripe.com/c/pay/cs_test_1', say: 'Оплатите в Stripe.', panel: 'https://core.example/ru' } },
+    order: async (id) => ({ ok: true, order: id, paid, status: paid ? 'paid' : 'open', items, say: paid ? 'Оплата пришла.' : 'Оплата ещё не пришла.' }),
+    orders: async () => ({ ok: true, orders: [] }),
+    install: async (id, slug) => { seen.push(['install', id, slug]); return { ok: true, state: 'running' } },
+    installState: async () => ({ ok: true, state: 'running' }),
+  } })
+  const RET = 'https://market.example.org/ru/admin/purchases'
+  const g = await checkout({ consent: true, lang: 'ru', returnUrl: RET }, node)
+  check('«Оплатить» sends the returnUrl to the core', seen[0]?.[1] === RET, seen)
+  check('the answer and the waiting cart carry the core\'s checkoutUrl', g.body.checkoutUrl === 'https://checkout.stripe.com/c/pay/cs_test_1' && (await cartOf({}, node)).body.awaiting?.checkoutUrl === g.body.checkoutUrl, g.body)
+  const a1 = await arrive({ order: ORD, lang: 'ru' }, node)
+  check('back from Stripe, not yet paid → the core\'s say, the order still waits, the Stripe link kept', a1.body.state === 'awaiting-payer' && a1.body.say === 'Оплата ещё не пришла.' && a1.body.checkoutUrl, a1.body)
+  paid = true
+  const a2 = await arrive({ order: ORD, lang: 'ru' }, node)
+  const pu = await purchases({}, node)
+  check('back from Stripe, paid → «Купленные» has it, the install is the core\'s (not started here)', a2.body.state === 'paid' && pu.body.purchases.some((x) => x.starter === 'paid-starter' && x.order === ORD) && !seen.some((s) => s[0] === 'install'), { a2: a2.body, seen })
+  check('the install progress is read from the core', pu.body.purchases.find((x) => x.starter === 'paid-starter')?.install?.state === 'running', pu.body)
+  const bad = await arrive({ order: 'nope' }, node)
+  check('a bad order id on arrival → 400', bad.status === 400, bad)
+}
+
 // The exact wire body of the core's purchase door (862-15).
 {
   const seen = []
@@ -188,8 +220,10 @@ check('an empty cart is refused', empty.status === 400, empty)
   process.env.SETTINGS_SECRET = 'k'; process.env.ARCHITECT_URL = 'http://127.0.0.1:9'; delete process.env.NODE_DOMAIN_FILE
   globalThis.fetch = async (url, init = {}) => { seen.push({ url: String(url), method: init.method ?? 'GET', body: init.body ?? null }); return new Response('{"ok":true,"state":"awaiting-payer"}', { status: 200 }) }
   await corePurchase(['a-starter'], 'ru')
+  await corePurchase(['a-starter'], 'ru', 'https://market.example.org/ru/admin/purchases')
   globalThis.fetch = realFetch
   check('wire: POST purchase {cart:[{slug}], consent, lang}', seen[0].method === 'POST' && seen[0].url.endsWith('/api/node/market/purchase') && seen[0].body === '{"cart":[{"slug":"a-starter"}],"consent":{"immediateDelivery":true,"noRefund":true},"lang":"ru"}', seen[0])
+  check('wire (step 9): the body of «Оплатить» carries returnUrl', seen[1].body === '{"cart":[{"slug":"a-starter"}],"consent":{"immediateDelivery":true,"noRefund":true},"lang":"ru","returnUrl":"https://market.example.org/ru/admin/purchases"}', seen[1])
 }
 
 // The exact wire body of the core's install door (the core's contract, 2026-11-27).
