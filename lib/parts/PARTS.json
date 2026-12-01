@@ -212,16 +212,16 @@
         "en": "Floating cart badge",
         "ru": "Плавающий значок корзины"
       },
-      "version": "1.0.0",
+      "version": "1.1.0",
       "parts": [],
       "scope": "any",
       "path": "components/market/cart-badge.tsx",
       "export": "CartBadge",
       "what": {
-        "en": "A round button fixed bottom-right with a count, in the primary token: the way to the cart from every page. It draws what it is given (count, link, label); the page's own wrapper reads the cart.",
-        "ru": "Круглая кнопка в правом нижнем углу с числом, цвет — токен primary: путь в корзину с любой страницы. Рисует то, что ей дали (число, ссылку, подпись); чтение корзины — в обёртке страницы."
+        "en": "The panel's person-ask beacon in blue: a 56×56 circle with a 4px primary rim fixed right 16 / bottom 64, a cart icon, the count in a Badge on the rim; the way to the cart from every page. It draws what it is given (count, link, label); the page's own wrapper reads the cart.",
+        "ru": "Маяк панели в синем: круг 56×56 с ободом primary 4px, справа 16 / снизу 64, иконка корзины, число в Badge на ободе; путь в корзину с любой страницы. Рисует то, что ей дали (число, ссылку, подпись); чтение корзины — в обёртке страницы."
       },
-      "how": "<CartBadge count href label /> — hidden when count < 1; one wrapper per app reads its cart and renders it once in the layout.",
+      "how": "<CartBadge count href label raised? /> — hidden when count < 1; `raised` stands it at bottom 128 while a person-ask beacon of the page shows; one wrapper per app reads its cart and renders it once in the layout.",
       "words": {
         "en": [
           "cart badge",
@@ -656,6 +656,7 @@
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-native-landing/index.tsx",
         "components/ai-elements/chain-of-thought.tsx",
         "components/ai-elements/tool.tsx",
+        "components/market/cart-badge.tsx",
         "components/shell/shell-account.client.tsx"
       ]
     },
