@@ -89,6 +89,27 @@ fakeCore.installState = async (id, slug) => { calls.push(['state', id, slug]); r
 const pu3 = await purchases({}, node)
 const was = pu3.body.purchases.find((x) => x.starter === 'fractera-test-post-starter')
 check('a failed purchase is asked again on read and turns «installed» with its element', was.install.state === 'installed' && was.install.element?.id === 'mpso1' && was.install.reason === null && calls.at(-1).join() === 'state,ord-000000000000000000000001,fractera-test-post-starter', was)
+// K9 (core 888-2): every purchase is asked each time the page shows it — an installed one too; none with removed:<id> → «не установлен»,
+// and «Установить ещё раз» sends {order, slug} without «again»; a silent core is never shown as «установлен».
+{
+  const before = calls.length
+  const keepInstall = fakeCore.install
+  fakeCore.install = async (id, slug, again) => { calls.push(['install', id, slug, again]); return { ok: true, state: 'running' } }
+  fakeCore.installState = async (id, slug) => { calls.push(['state', id, slug]); return { ok: true, state: 'none', removed: 'test-post' } }
+  const pk = await purchases({}, node)
+  const asked = calls.slice(before).filter((c) => c[0] === 'state').length
+  check('K9: every purchase, installed ones too, is asked of the core', asked === pk.body.purchases.length && asked > 0, { asked, n: pk.body.purchases.length })
+  const gone = pk.body.purchases[0]
+  check('K9: none with removed → «none» and the reason removed:<id>', gone.install.state === 'none' && gone.install.reason === 'removed:test-post', gone.install)
+  await reinstall({ starter: gone.starter }, node)
+  check('K9: «Установить ещё раз» after none sends {order, slug}, no «again»', calls.at(-1)[0] === 'install' && calls.at(-1)[3] === false, calls.at(-1))
+  const keep = fakeCore.installState
+  fakeCore.installState = async () => { throw new Error('down') }
+  const silent = await purchases({}, node)
+  check('K9: a silent core → «unknown», never a remembered «installed»', silent.body.purchases.every((x) => x.install.state === 'unknown'), silent.body.purchases.map((x) => x.install))
+  fakeCore.installState = keep
+  fakeCore.install = keepInstall
+}
 
 fakeCore.install = async (id, slug, again) => { calls.push(['install', id, slug, again]); return { ok: true, state: 'running' } }
 const empty = await checkout({ consent: true }, node)

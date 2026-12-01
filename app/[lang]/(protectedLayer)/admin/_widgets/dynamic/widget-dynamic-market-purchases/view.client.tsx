@@ -138,6 +138,7 @@ function InstallState({ words, p }: { words: PurchasesWords; p: Purchase }) {
   const st = stateOf(p)
   const installed = INSTALLED.has(st)
   const el = p.install?.element
+  const removedId = p.install?.reason?.startsWith("removed:") ? p.install.reason.slice("removed:".length) : null
   return (
     <div data-block="pst4c" className="flex min-w-0 flex-col gap-1">
       <div data-block="pst5b" className="flex flex-wrap items-center gap-1.5" data-install-state={st}>
@@ -158,6 +159,9 @@ function InstallState({ words, p }: { words: PurchasesWords; p: Purchase }) {
         </span>
       )}
       {/* The core's own reason is English and technical — never shown raw; the person reads this page's words (the core, 2026-11-27). */}
+      {st === "none" && removedId && (
+        <span data-block="prm1x" className="text-xs text-pretty text-muted-foreground">{words.removed.replace("{id}", removedId)}</span>
+      )}
       {!installed && words.hint[st] && <span className="text-xs text-pretty text-muted-foreground">{words.hint[st]}</span>}
     </div>
   )
@@ -167,9 +171,11 @@ function InstallButton({ words, p, onInstall }: { words: PurchasesWords; p: Purc
   const st = stateOf(p)
   const installed = INSTALLED.has(st)
   const running = RUNNING.has(st)
+  // K9: «none» is the core's own word now (never installed, or its element deleted) — «Установить ещё раз»; «unknown» (the core
+  // silent) is never pressed blind.
   return (
-    <Button size="sm" variant={installed ? "outline" : "default"} disabled={!onInstall || running} onClick={() => onInstall?.(p)}>
-      {running ? words.installing : installed ? words.reinstall : words.install}
+    <Button size="sm" variant={installed ? "outline" : "default"} disabled={!onInstall || running || st === "unknown"} onClick={() => onInstall?.(p)}>
+      {running ? words.installing : installed || st === "none" ? words.reinstall : words.install}
     </Button>
   )
 }

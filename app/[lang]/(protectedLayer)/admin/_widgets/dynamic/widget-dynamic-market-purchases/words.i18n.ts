@@ -15,6 +15,8 @@ export type PurchasesWords = {
   state: Record<string, string>
   /** One line under a state that is not «installed» — in place of the core's own reason. */
   hint: Record<string, string>
+  /** K9: the core says the installed element was deleted; {id} is its id. */
+  removed: string
   installStarted: string
   /** Step 9: the return from Stripe to this page with `?order=…`. */
   arrival: {
@@ -42,14 +44,16 @@ const en: PurchasesWords = {
   element: "element",
   install: "Install",
   reinstall: "Install again",
+  removed: "Its element {id} was deleted.",
   installing: "Installing…",
   loading: "Loading what was bought…",
   empty: "Nothing bought yet",
   emptyHint: "A starter appears here only after the core of the project confirms it was bought.",
   unavailable: "The list did not load. The page itself works — try again later.",
-  state: { none: "Not installed", running: "Installing", started: "Installing", installing: "Installing", installed: "Installed", done: "Installed", failed: "Install failed" },
+  state: { none: "Not installed", running: "Installing", started: "Installing", installing: "Installing", installed: "Installed", done: "Installed", failed: "Install failed", unknown: "Unknown" },
   hint: {
-    none: "Bought, not installed yet — press «Install».",
+    none: "Bought, not installed — press «Install again», no new payment.",
+    unknown: "The core did not answer about this install. Open the page again in a minute.",
     running: "The core is installing it — this page updates by itself.",
     started: "The core is installing it — this page updates by itself.",
     installing: "The core is installing it — this page updates by itself.",
@@ -81,14 +85,16 @@ const ru: PurchasesWords = {
   element: "элемент",
   install: "Установить",
   reinstall: "Установить ещё раз",
+  removed: "Его элемент {id} удалён.",
   installing: "Устанавливается…",
   loading: "Загружаю купленные…",
   empty: "Купленных пока нет",
   emptyHint: "Стартер появится здесь только после того, как ядро проекта подтвердит покупку.",
   unavailable: "Список не загрузился. Сама страница работает — попробуйте позже.",
-  state: { none: "Не установлен", running: "Устанавливается", started: "Устанавливается", installing: "Устанавливается", installed: "Установлен", done: "Установлен", failed: "Установка не удалась" },
+  state: { none: "Не установлен", running: "Устанавливается", started: "Устанавливается", installing: "Устанавливается", installed: "Установлен", done: "Установлен", failed: "Установка не удалась", unknown: "Неизвестно" },
   hint: {
-    none: "Куплен, но ещё не установлен — нажмите «Установить».",
+    none: "Куплен, но не установлен — нажмите «Установить ещё раз», без новой оплаты.",
+    unknown: "Ядро не ответило об этой установке. Откройте страницу ещё раз через минуту.",
     running: "Ядро устанавливает стартер — страница обновится сама.",
     started: "Ядро устанавливает стартер — страница обновится сама.",
     installing: "Ядро устанавливает стартер — страница обновится сама.",
