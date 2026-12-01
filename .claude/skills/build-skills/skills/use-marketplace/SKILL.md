@@ -1,10 +1,10 @@
 ---
 name: use-marketplace
 description: >
-  Builder skill. The Fractera marketplace from your side: the store on fractera.ai sells starters, the client
-  «Маркетплейс» keeps the person's recommendations and cart, the core holds the payer's window and the install. Load it when a
-  hand nobody here has might come as a starter, when the person says «найди стартер», «купить», «предложить этот элемент»,
-  asks a price or a refund, and before you buy or install anything yourself.
+  Builder skill. The Fractera marketplace from your side: the store on fractera.ai, the client «Маркетплейс» (recommendations, cart),
+  the core's payment window and install. Load it when a hand nobody here has might be a starter, when the person says «найди
+  стартер», «купить», «предложить этот элемент», first thinks of selling it («а это можно продать?», §4), asks a price or a refund,
+  and before you buy or install anything.
 ---
 
 # The Fractera marketplace — your side of it
@@ -41,13 +41,50 @@ pay, open a checkout, install a starter or call the store.
   the author mark.
 - **A custom element does not offer itself** (Roma, 2026-11-24, step 854).
 - **What the store takes** (R-02): the element's name and its repository's name end with «starter»; the Fractera build structure; a
-  repository of the author, private, its token given on the store's own page — never through a door, a chat or a file.
+  private repository of the author. The author gives nobody a token: they install the GitHub App «Fractera Starter Reader» on that one
+  repository («Only select repositories», GitHub's own page) and take access back by uninstalling it. A public repository needs no App.
+
+### A paid element — public while it is built and tested, private for the sale
+
+Roma, 2026-11-29: «платной элементы разрабатывается в публичном репозитории, затем после завершения тестирования переносится в
+приватной»; the person hears it «в тот момент когда он начинает задумываться о продаже». Why: GitHub's checks on its standard machines
+are free in a public repository; in a private one they use up the account's free monthly allowance
+(https://docs.github.com/en/billing/concepts/product-billing/github-actions).
+
+- **Say it yourself, the first time the person thinks of selling this element** — at the first thought, not at the application. They
+  will not remember it later: what follows, in plain words.
+- **While it is built and tested, its repository is public.** The node creates an element's repository private, so the person switches
+  it on GitHub. Before that, read its whole git history for keys, passwords and personal data: found — it does not go public until that
+  is settled with them. Tell them too that the development documents, with their own words, become public.
+- **The tests are finished — it becomes private, and stays private.** Only then the App and the application.
+- **The warning always goes with it:** while the repository is public, anyone may copy the code, and public forks made then stay
+  public (https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility).
+- Each switch is the person's own act on GitHub: a window (`npm run ask-person`), and after «Готово» check the visibility yourself.
+
+### The landing is the author's work — the sale depends on it first of all
+
+Roma, 2026-11-29: «любой кто построит элемент обязан построить его морду, то есть публичную страницу»; «пользователь сам создает landing
+и от того насколько он качественный и привлекательный в первую очередь зависит продажа».
+
+- **The landing is this element's own public page**, built here, by you, with the author's resources. There is no second one: the store
+  shows this very page inside itself, and its link goes into the application. Nobody else makes it, corrects it or translates it.
+- **Say it to the person before they offer:** the shares are 50/50, and whether the starter sells depends first of all on how good and
+  attractive this page is. A template's start page, a technical page or an empty one is not a landing: the element is not ready.
+- **What makes it ready:** it opens by an https link with no sign-in, on a phone and on a computer; in seconds a stranger sees what
+  it is, for whom and what they get on the first day; it says plainly what is not in it and what costs money beside the price; every
+  claim about a foreign service links its primary source; no invented reviews, numbers of buyers or discounts; each of its languages has
+  its own text.
+- **How:** the design pass with the design skill the person approved, the texts through `humanizer`, then look at it yourself (skill
+  `use-eyes`) and show the person. Offering waits for their yes to the page.
 
 ## 5. What is sold, and the money
 
 Starters only — the minimum sufficient function for further development, told plainly; a ready solution is never sold (R-01). One copy
 per buyer: a bought starter installs again for free (R-05). The author sets a one-time price; free starters exist; shares 50/50; no
 refund unless the law requires it — a failed install is repeated for free. Whoever pays buys for the whole project.
+
+**root is an ordinary custom element** — never a type of starter and never a privilege (Roma, 2026-11-30, Telegram 2285–2287). Whoever
+wants their own site or app buys (or creates) a custom starter and chooses themselves the internet address it answers at.
 
 ## 6. What works today (the core's skill `marketplace` §8 keeps the newest state)
 
