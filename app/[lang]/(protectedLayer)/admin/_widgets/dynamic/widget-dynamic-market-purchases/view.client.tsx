@@ -138,7 +138,8 @@ function InstallState({ words, p }: { words: PurchasesWords; p: Purchase }) {
   const st = stateOf(p)
   const installed = INSTALLED.has(st)
   const el = p.install?.element
-  const removedId = p.install?.reason?.startsWith("removed:") ? p.install.reason.slice("removed:".length) : null
+  // 888-1: a person reads names, never an element's id — the starter's name is already on the row.
+  const removed = p.install?.reason?.startsWith("removed:") ?? false
   return (
     <div data-block="pst4c" className="flex min-w-0 flex-col gap-1">
       <div data-block="pst5b" className="flex flex-wrap items-center gap-1.5" data-install-state={st}>
@@ -159,8 +160,8 @@ function InstallState({ words, p }: { words: PurchasesWords; p: Purchase }) {
         </span>
       )}
       {/* The core's own reason is English and technical — never shown raw; the person reads this page's words (the core, 2026-11-27). */}
-      {st === "none" && removedId && (
-        <span data-block="prm1x" className="text-xs text-pretty text-muted-foreground">{words.removed.replace("{id}", removedId)}</span>
+      {st === "none" && removed && (
+        <span data-block="prm1x" className="text-xs text-pretty text-muted-foreground">{words.removed}</span>
       )}
       {!installed && words.hint[st] && <span className="text-xs text-pretty text-muted-foreground">{words.hint[st]}</span>}
     </div>

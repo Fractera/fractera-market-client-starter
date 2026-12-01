@@ -110,6 +110,16 @@ check('a failed purchase is asked again on read and turns «installed» with its
   fakeCore.installState = keep
   fakeCore.install = keepInstall
 }
+// 888-1: the page shows «Его элемент удалён» — a person reads names, never the removed element's id.
+{
+  const { readFileSync } = await import('node:fs')
+  const dir = new URL('../../[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-market-purchases/', import.meta.url)
+  const words = readFileSync(new URL('words.i18n.ts', dir), 'utf8')
+  const view = readFileSync(new URL('view.client.tsx', dir), 'utf8')
+  const lines = words.split('\n').filter((l) => /^\s*removed:/.test(l))
+  check('888-1: «removed» words carry no {id} in any language', lines.length >= 2 && lines.every((l) => !l.includes('{id}')) && lines.some((l) => l.includes('"Его элемент удалён."')), lines)
+  check('888-1: the view never puts the removed id on the page', !/removed:"?\.length|reason\.slice\("removed:"/.test(view) && !view.includes('words.removed.replace'), 'view')
+}
 
 fakeCore.install = async (id, slug, again) => { calls.push(['install', id, slug, again]); return { ok: true, state: 'running' } }
 const empty = await checkout({ consent: true }, node)
