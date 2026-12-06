@@ -7,6 +7,7 @@ import { type ReactNode, useEffect, useState } from "react"
 import { useQueryParam } from "../../../_libs/deep-link"
 import { TableDetail } from "@/components/table/table-detail.client"
 import { StarterCard } from "../../../_components/starter-card.client"
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { EmptyState } from "@/components/ui/empty-state"
@@ -14,7 +15,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { TableCell, TableHead, TableRow } from "@/components/ui/table"
 import { TableTools } from "@/components/table/table-tools.client"
 import { tableUi } from "@/sections/table.i18n"
-import { byFractera, money, priceOrder, when, whyText, type RecommendationRow, type TaskGroup } from "../../../_libs/market"
+import { a2aLine, byFractera, money, priceOrder, starterRule, when, whyText, type RecommendationRow, type TaskGroup } from "../../../_libs/market"
 import type { RecommendationsWords } from "./words.i18n"
 
 export type Choice = "keep" | "delete" | "cart"
@@ -35,10 +36,19 @@ export function RecommendationsView({
   onChoice?: (row: RecommendationRow, choice: Choice) => void
 }) {
   const rows = state.kind === "ready" ? state.groups.flatMap((g) => g.rows) : []
+  // Step 11 (core step 920-8): the one rule of every starter, once on this page, above the list whatever its state.
+  const rule = starterRule(lang)
+  const head = (
+    <Alert data-block="tw6bf" role="note" data-starter-rule="">
+      <AlertTitle className="line-clamp-none text-pretty">{rule.title}</AlertTitle>
+      <AlertDescription className="text-pretty">{rule.text}</AlertDescription>
+    </Alert>
+  )
 
   if (state.kind !== "ready" || rows.length === 0) {
     return (
       <div data-block="rv1aa" className="flex flex-col gap-4">
+        {head}
         {search && <div data-block="rv2ab" className="rounded-lg border border-border bg-card p-3">{search}</div>}
         {state.kind === "ready" ? (
           <EmptyState data-block="octho" title={words.empty} hint={words.emptyHint} />
@@ -49,7 +59,12 @@ export function RecommendationsView({
     )
   }
 
-  return <RecommendationsTable lang={lang} words={words} search={search} rows={rows} onChoice={onChoice} />
+  return (
+    <div data-block="ialit" className="flex flex-col gap-4">
+      {head}
+      <RecommendationsTable lang={lang} words={words} search={search} rows={rows} onChoice={onChoice} />
+    </div>
+  )
 }
 
 function RecommendationsTable({
@@ -177,6 +192,7 @@ function Row({
   onChoice?: (row: RecommendationRow, choice: Choice) => void
 }) {
   const why = whyText(row.why)
+  const a2a = a2aLine(row.a2a, lang)
   return (
     <TableRow data-block="rv4ad" data-state={chosen ? "selected" : undefined} className="align-top">
       <TableCell className="text-right tabular-nums text-muted-foreground">{n}</TableCell>
@@ -194,6 +210,11 @@ function Row({
             {row.simulated && <Badge data-block="a5p7r" variant="outline">{words.simulated}</Badge>}
           </div>
           {why && !compact && <p data-block="wva5a" className="line-clamp-2 text-xs text-pretty text-muted-foreground">{why}</p>}
+          {a2a && !compact && (
+            <p data-block="wsl3u" className="text-xs text-pretty text-muted-foreground" data-a2a={row.a2a?.supported ? "supported" : "not-supported"}>
+              {a2a}
+            </p>
+          )}
         </div>
       </TableCell>
       {!compact && <TableCell className="text-muted-foreground">{row.author || words.noAuthor}</TableCell>}

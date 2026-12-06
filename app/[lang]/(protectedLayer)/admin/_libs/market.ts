@@ -32,7 +32,11 @@ export type RecommendationRow = {
   /** The version the store researched, and its research report. */
   version?: string
   report?: string | null
+  /** Step 11 (store standard v1.6 §2): the starter's a2a network, or null when the store did not say (an older store). */
+  a2a?: A2a | null
 }
+
+export type A2a = { supported: boolean; why: string }
 
 export type TaskGroup = { task: string; rows: RecommendationRow[] }
 
@@ -127,3 +131,18 @@ export const byFractera = (author?: string | null) => (author ?? "").trim().toLo
 /** Step 8 (K1): a cart change on any island tells the cart badge to read the cart again — no reload, no timer. */
 export const CART_CHANGED = "market:cart-changed"
 export const cartChanged = () => window.dispatchEvent(new Event(CART_CHANGED))
+
+/** Step 11 (core step 920-8; store standard v1.6 §1): one rule for every starter, never per starter — verbatim from the standard. */
+const STARTER_RULE = {
+  ru: { title: "Как стартер работает в проекте", text: "Стартер ставится в проект один раз и служит всем его элементам. За внешние сервисы каждый элемент платит сам, своим ключом, и видит только свою историю." },
+  en: { title: "How a starter works in the project", text: "A starter is installed in the project once and serves all its elements. Each element pays for outside services itself, with its own key, and sees only its own history." },
+}
+export const starterRule = (lang: string) => (lang === "ru" ? STARTER_RULE.ru : STARTER_RULE.en)
+
+/** Step 11 (core step 920-11; standard v1.6 §2): the row's one line about the a2a network; null when the store did not say. */
+export function a2aLine(a2a: A2a | null | undefined, lang: string): string | null {
+  if (!a2a || typeof a2a.supported !== "boolean" || typeof a2a.why !== "string" || !a2a.why.trim()) return null
+  return lang === "ru"
+    ? `Сеть a2a (Lagrix): ${a2a.supported ? "поддерживается" : "не поддерживается"} — ${a2a.why.trim()}`
+    : `a2a network (Lagrix): ${a2a.supported ? "supported" : "not supported"} — ${a2a.why.trim()}`
+}

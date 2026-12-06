@@ -1,5 +1,8 @@
 # Current step
 
+**Step 11 closed** 2026-12-06 (`steps-done/11.md`, core steps 920-8, 920-11; Roma's «Да», Telegram 4208): the fixed note «Как стартер работает в проекте» on «Рекомендации» and in «Корзина» near «Оплатить»; the row's line «Сеть a2a (Lagrix): …» from the store's `a2a`. No deploy — the core's release 920-10.
+
+
 **Active step:** 6 — the paid purchase (`steps-new/6-the-paid-purchase.md`): 6-3 (the live paid path) waits for the store's priced test starter slug.
 
 **Core step 888-1 fix** 2026-12-01: `steps-done/10.md` migrated by `migrate:sections --apply` (the address `check:section-ids`), the verb «blocks» reworded; the whole prebuild after the last documents' edit — RC=0.

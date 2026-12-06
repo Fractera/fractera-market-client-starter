@@ -598,7 +598,9 @@
         ]
       },
       "usedBy": [
+        "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-market-cart/view.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-market-purchases/island.client.tsx",
+        "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-market-recommendations/view.client.tsx",
         "components/ai-elements/confirmation.tsx"
       ]
     },

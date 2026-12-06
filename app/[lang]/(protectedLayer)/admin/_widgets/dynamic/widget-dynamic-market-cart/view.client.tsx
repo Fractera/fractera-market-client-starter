@@ -7,6 +7,7 @@
 import Link from "next/link"
 import { useEffect, useState } from "react"
 import { useQueryParam } from "../../../_libs/deep-link"
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Field, FieldLabel } from "@/components/ui/field"
@@ -18,7 +19,7 @@ import { TableDetail } from "@/components/table/table-detail.client"
 import { TableTools } from "@/components/table/table-tools.client"
 import { tableUi } from "@/sections/table.i18n"
 import { StarterCard } from "../../../_components/starter-card.client"
-import { byFractera, money, priceOrder, when, type CartData, type CartLine } from "../../../_libs/market"
+import { byFractera, money, priceOrder, starterRule, when, type CartData, type CartLine } from "../../../_libs/market"
 import type { CartWords } from "./words.i18n"
 
 type State = { kind: "loading" } | { kind: "unavailable" } | { kind: "ready"; cart: CartData }
@@ -96,6 +97,7 @@ function CartTable({
   const free = total.amount === 0
   const c = words.columns
   const authorOf = (l: CartLine) => l.about?.author ?? ""
+  const rule = starterRule(lang)
 
   const table = (
     <div data-block="cncsd" className="flex flex-col gap-4">
@@ -189,6 +191,11 @@ function CartTable({
             <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{words.total}</span>
             <span className="text-2xl font-semibold tabular-nums text-foreground">{money(total, lang, words.free)}</span>
           </div>
+          {/* Step 11 (core step 920-8): the one rule of every starter, beside «Оплатить» — before the person agrees and pays. */}
+          <Alert data-block="abgwa" role="note" data-starter-rule="">
+            <AlertTitle className="line-clamp-none text-pretty">{rule.title}</AlertTitle>
+            <AlertDescription className="text-pretty">{rule.text}</AlertDescription>
+          </Alert>
           <Field data-block="ctcs1" orientation="horizontal" className="items-start">
             <Checkbox id="cart-consent" checked={agreed} onCheckedChange={(v) => setAgreed(Boolean(v))} />
             <FieldLabel htmlFor="cart-consent" className="text-sm leading-snug font-normal text-pretty">

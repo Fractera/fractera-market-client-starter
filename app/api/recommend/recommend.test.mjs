@@ -277,5 +277,44 @@ check('an empty cart is refused', empty.status === 400, empty)
   check('wire: GET install?order=&slug=', seen[2].method === 'GET' && seen[2].url.endsWith('/api/node/market/install?order=ord-9adb22acd9ead131be080c96&slug=fractera-test-post-starter'), seen[2])
 }
 
+// Step 11 (core step 920-11, store standard v1.6 §2): per item `a2a: { supported, why }` kept with the row; absent or malformed → null.
+{
+  const item = (slug, extra) => ({ slug, name: slug, price: { amount: 0, currency: 'USD' }, whyFits: { usefulness: 0.5, why: 'w' }, ...extra })
+  use({
+    repo: memoryRepo(),
+    search: async () => ({ v: 2, mode: 'fractera', items: [
+      item('a2a-no', { a2a: { supported: false, why: 'the passport says network: none' } }),
+      item('a2a-yes', { a2a: { supported: true, why: 'Lagrix card published' } }),
+      item('a2a-absent'),
+      item('a2a-bad-type', { a2a: { supported: 'yes', why: 'x' } }),
+      item('a2a-bad-why', { a2a: { supported: true, why: '  ' } }),
+      item('a2a-bad-shape', { a2a: 'supported' }),
+    ] }),
+    core: fakeCore,
+  })
+  const r = await handle({ element: 'blog', task: 'a2a rows', lang: 'ru' }, node)
+  const l = await recommendationsOf({}, node)
+  const rows = Object.fromEntries((l.body.tasks ?? l.body.groups ?? []).flatMap((g) => g.rows).map((x) => [x.starter, x]))
+  check('a2a: six rows kept', r.status === 200 && Object.keys(rows).length === 6, { r, rows: Object.keys(rows) })
+  check('a2a: supported:false with its why kept', JSON.stringify(rows['a2a-no']?.a2a) === '{"supported":false,"why":"the passport says network: none"}', rows['a2a-no'])
+  check('a2a: supported:true kept', rows['a2a-yes']?.a2a?.supported === true, rows['a2a-yes'])
+  check('a2a: absent → null (an older store)', rows['a2a-absent']?.a2a === null, rows['a2a-absent'])
+  check('a2a: malformed → null, never a guess', ['a2a-bad-type', 'a2a-bad-why', 'a2a-bad-shape'].every((k) => rows[k]?.a2a === null), [rows['a2a-bad-type'], rows['a2a-bad-why'], rows['a2a-bad-shape']])
+
+  // The words the pages draw: `_libs/market.ts` read with Node's type stripping (no build).
+  const { spawnSync } = await import('node:child_process')
+  const lib = new URL('../../[lang]/(protectedLayer)/admin/_libs/market.ts', import.meta.url).href
+  const code = `const m = await import(${JSON.stringify(lib)}); const no = { supported: false, why: 'the passport says network: none' };
+    console.log(JSON.stringify({ ru: m.starterRule('ru'), en: m.starterRule('en'), lru: m.a2aLine(no, 'ru'), len: m.a2aLine(no, 'en'),
+      yes: m.a2aLine({ supported: true, why: 'w' }, 'en'), none: m.a2aLine(null, 'ru'), bad: m.a2aLine({ supported: 'x', why: 'w' }, 'ru') }))`
+  const out = spawnSync(process.execPath, ['--experimental-strip-types', '--no-warnings', '--input-type=module', '-e', code], { encoding: 'utf8' })
+  const w = JSON.parse(out.stdout || '{}')
+  check('rule ru verbatim (v1.6 §1)', w.ru?.text === 'Стартер ставится в проект один раз и служит всем его элементам. За внешние сервисы каждый элемент платит сам, своим ключом, и видит только свою историю.' && w.ru?.title === 'Как стартер работает в проекте', w.ru ?? out.stderr)
+  check('rule en verbatim (v1.6 §1)', w.en?.text === 'A starter is installed in the project once and serves all its elements. Each element pays for outside services itself, with its own key, and sees only its own history.', w.en ?? out.stderr)
+  check('a2a line ru: не поддерживается — why', w.lru === 'Сеть a2a (Lagrix): не поддерживается — the passport says network: none', w.lru)
+  check('a2a line en: not supported / supported', w.len === 'a2a network (Lagrix): not supported — the passport says network: none' && w.yes === 'a2a network (Lagrix): supported — w', [w.len, w.yes])
+  check('a2a line: absent or malformed → no line', w.none === null && w.bad === null, [w.none, w.bad])
+}
+
 if (failures) { console.error(`===TEST_RECOMMEND_FAILED=== ${failures}`); process.exit(1) }
 console.log('===TEST_RECOMMEND_OK===')
