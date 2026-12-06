@@ -53,6 +53,7 @@ No private data: the file is public. A key is never here, not even its variable 
 | `visibility` | person | `network` — seen outside the node; `node` — through the tunnel it answers as absent |
 | `calls` | template, then agent | elements this element cooperates with — node-private, returned only with the node key (see «Where `calls` comes from») |
 | `messengers` | template, then person | which ways of talking the element has, true or false: `h2a` (the person and this agent), `h2h` (people through their agents), `a2a` (agents); the core shows the H2A / H2H sections and the new A2A pages by these flags and takes them into its registry (owner 2026-10-13, step 472) |
+| `network` | the author | `{ a2a, why }` — is this element BUILT to serve outside agents through Lagrix (a2a): `true` only when its doors are made for them, `why` one line (≤200); `visibility` is where it is now, this is what it is made for. The store shows it on the starter and lists no starter without it (store standard v1.6); the passport guard warns while it is missing (core step 920-11, Roma 4202) |
 
 ## Where `calls` comes from
 
