@@ -37,20 +37,68 @@
 
 **One link installs it: the link to your fork of Fractera.** Paste it into Claude on your computer and the install window opens by itself. Fractera brings this repository along.
 
-[Get it free](#get-it-free) · [What it does](#what-the-ai-marketplace-starter-does) · [Where it ends](#where-it-ends) · [What a new node starts with](#what-a-new-node-starts-with) · [For developers](#for-developers)
+[Get it free](#get-it-free) · [What it solves](#what-the-ai-marketplace-starter-solves) · [What is new](#what-is-new) · [Input and output](#input-and-output) · [Comparison](#compared-with-the-mcp-registry-and-n8n-templates) · [Where it ends](#where-it-ends) · [What a new node starts with](#what-a-new-node-starts-with) · [For developers](#for-developers)
 
 <p align="center">
   <a href="https://github.com/Fractera/web4-node-starter-kit/fork"><img src="https://raw.githubusercontent.com/Fractera/web4-node-starter-kit/main/public/video/git-fork.gif" alt="Fork Fractera on GitHub" width="400"></a>
 </p>
 
-## What the AI marketplace starter does
+## What the AI marketplace starter solves
+
+An agent that can code will code, even when the thing has been written already. That costs tokens and days. This service makes it ask first.
+
+You want to know every Monday what your competitors released. The agent sees that this takes a web search, shows a ready one with its price and waits for your word.
+
+## What is new
+
+- **The need does the searching.** An app that lacks something asks in plain words, with no name of a product.
+- **You get a server, not a plug.** Its code, data and agent come to your computer and stay there.
+- **One copy for the whole node,** and each app brings its own key to paid providers.
+- **A person signs.** No agent can press the payment.
+
+## Why every Fractera server has it
+
+A store that is only a website is forgotten the moment work begins. A door on every node turns the look into a step of the work, and one request may replace a month of building.
+
+## What is inside
+
+- Search: the core signs the request, the store answers. The task in words, up to 500 signs.
+- Choice: cards with a state. Recommended, kept, rejected, in the cart, bought, installed.
+- Cart: a list for one payment. Several services at once.
+- Payment: Fractera's checkout, a window for the payer. An agent cannot press it.
+- Installation: the core of the node. A new service with its own folder, port and address.
+- History: the database of the node. What you took and what you refused.
+
+## Input and output
+
+| Request | It takes | It returns |
+|---|---|---|
+| `POST /api/recommend` | the task in plain words, a language | services with a reason, a price and a page |
+| `POST /api/choice` | a service and your decision | the new state of its card |
+| `GET, POST /api/cart` | services to pay for together | the list and the total |
+| `GET /api/history` | the key | everything chosen, bought and refused |
+
+## What you get
 
 - **Finds.** When your node cannot solve a task, the agent asks the store and shows what fits and why.
 - **Waits for you.** Every proposal says «recommended, waiting for your decision». You keep it, drop it or put it into the cart.
 - **One copy is enough.** A starter you took serves all the apps of the node.
 - **Remembers.** The history of what you rejected, kept and bought.
 
-For example: you want to know every Monday what your competitors released. The agent sees that this takes a web search, shows a ready one with its price and waits for your word.
+## Compared with the MCP Registry and n8n templates
+
+|  | This starter | MCP Registry | n8n templates |
+|---|---|---|---|
+| What you get | a whole service with its agent | the address of an MCP server | a scheme of a workflow |
+| How it is found | by the task, by your agent | by a list, for programs | by a search on the site |
+| Who installs it | the core of your node | you, in your client | you, in n8n |
+| How much there is | one paid service so far | a large open list | more than 14,000 |
+| Price | free and paid | each server decides | free and paid |
+| State | works, the shelf is young | preview, by its authors' words | works |
+
+The facts about the others are from their own pages, 24 December 2026.
+
+A tool for Claude this minute: the MCP Registry. A chain of known services: a template of n8n, which has more than 14,000.
 
 ## How it works
 
