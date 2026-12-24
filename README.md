@@ -1,7 +1,7 @@
-# AI microservices marketplace inside your own node
+# AI marketplace starter: your agent finds a ready service, you decide
 
 <p align="center">
-  <a href="https://fractera.ai/en/ai-workspace-architect/ai-microservices-marketplace"><img src="public/images/readme/ai-microservices-marketplace.jpg" alt="Fractera | AI microservices marketplace inside your own node" width="880"></a>
+  <a href="https://fractera.ai/en/starters/marketplace"><img src="public/images/readme/marketplace-starter.jpg" alt="Fractera | AI marketplace starter: your agent finds a ready service, you decide" width="880"></a>
 </p>
 
 **Before a month of building, look at what is ready.** This service is the buyer's side of the [store of starters](https://fractera.ai/en/starters) and lives in every [Fractera](https://github.com/Fractera/web4-node-starter-kit) node.
@@ -37,24 +37,26 @@
 
 **One link installs it: the link to your fork of Fractera.** Paste it into Claude on your computer and the install window opens by itself. Fractera brings this repository along.
 
-[Get it free](#get-it-free) · [What it does](#what-it-does) · [Where it ends](#where-it-ends) · [What a new node starts with](#what-a-new-node-starts-with) · [For developers](#for-developers)
+[Get it free](#get-it-free) · [What it does](#what-the-ai-marketplace-starter-does) · [Where it ends](#where-it-ends) · [What a new node starts with](#what-a-new-node-starts-with) · [For developers](#for-developers)
 
 <p align="center">
   <a href="https://github.com/Fractera/web4-node-starter-kit/fork"><img src="https://raw.githubusercontent.com/Fractera/web4-node-starter-kit/main/public/video/git-fork.gif" alt="Fork Fractera on GitHub" width="400"></a>
 </p>
 
-## What it does
+## What the AI marketplace starter does
 
 - **Finds.** When your node cannot solve a task, the agent asks the store and shows what fits and why.
 - **Waits for you.** Every proposal says «recommended, waiting for your decision». You keep it, drop it or put it into the cart.
 - **One copy is enough.** A starter you took serves all the apps of the node.
 - **Remembers.** The history of what you rejected, kept and bought.
 
+For example: you want to know every Monday what your competitors released. The agent sees that this takes a web search, shows a ready one with its price and waits for your word.
+
 ## How it works
 
 An app or you describe a task in plain words. The proposals come with links to their pages, where the price and the contents are open. A free starter is installed at once. A paid one goes through a payment window that only you can confirm, and then the core installs it as one more service.
 
-More about it: [A marketplace of microservices for AI agents](https://fractera.ai/en/ai-workspace-architect/ai-microservices-marketplace).
+The same starter told at length, with a call you can copy: [AI marketplace starter](https://fractera.ai/en/starters/marketplace). The idea behind it: [A marketplace of microservices for AI agents](https://fractera.ai/en/ai-workspace-architect/ai-microservices-marketplace).
 
 ## Where it ends
 
