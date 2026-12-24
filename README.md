@@ -60,6 +60,12 @@ You want to know every Monday what your competitors released. The agent sees tha
 
 A store that is only a website is forgotten the moment work begins. A door on every node turns the look into a step of the work, and one request may replace a month of building.
 
+## Claude Code lives inside: finish it for yourself
+
+It finds and it waits for you already. A ceiling on price, a monthly digest, a second signature for a large purchase: those are your rules, and the Claude Code agent here writes them in.
+
+Tell it what you want in its Telegram bot, in plain words. It works only in the folder of this service and shows a preview, and you accept or refuse. A Claude subscription is needed, programming skills are not.
+
 ## What is inside
 
 - Search: the core signs the request, the store answers. The task in words, up to 500 signs.
