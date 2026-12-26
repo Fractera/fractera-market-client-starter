@@ -43,9 +43,13 @@
   <a href="https://github.com/Fractera/web4-node-starter-kit/fork"><img src="https://raw.githubusercontent.com/Fractera/web4-node-starter-kit/main/public/video/git-fork.gif" alt="Fork Fractera on GitHub" width="400"></a>
 </p>
 
+<img align="left" width="150" height="164" src="public/images/readme/part.webp" alt="Fractera | What the AI marketplace starter solves">
+
 ## What the AI marketplace starter solves
 
 An agent that can code will code, even when the thing has been written already. That costs tokens and days. This service makes it ask first.
+
+<br clear="left">
 
 You want to know every Monday what your competitors released. The agent sees that this takes a web search, shows a ready one with its price and waits for your word.
 
@@ -56,13 +60,21 @@ You want to know every Monday what your competitors released. The agent sees tha
 - **One copy for the whole node,** and each app brings its own key to paid providers.
 - **A person signs.** No agent can press the payment.
 
+<img align="left" width="150" height="164" src="public/images/readme/ai-agent-orchestrator.webp" alt="Fractera | Why every Fractera server has it">
+
 ## Why every Fractera server has it
 
 A store that is only a website is forgotten the moment work begins. A door on every node turns the look into a step of the work, and one request may replace a month of building.
 
+<br clear="left">
+
+<img align="left" width="150" height="164" src="public/images/readme/claude-code-agents.webp" alt="Fractera | A Claude Code agent lives inside: finish it for yourself">
+
 ## A Claude Code agent lives inside: finish it for yourself
 
 It finds and it waits for you already. A ceiling on price, a monthly digest, a second signature for a large purchase: those are your rules, and the Claude Code agent here writes them in.
+
+<br clear="left">
 
 Tell it what you want in its Telegram bot, in plain words. It works only in the folder of this service and shows a preview, and you accept or refuse. A Claude subscription is needed, programming skills are not.
 
@@ -106,9 +118,13 @@ The facts about the others are from their own pages, 24 December 2026.
 
 A tool for Claude this minute: the MCP Registry. A chain of known services: a template of n8n, which has more than 14,000.
 
+<img align="left" width="150" height="164" src="public/images/readme/ai-microservices-marketplace.webp" alt="Fractera | How it works">
+
 ## How it works
 
 An app or you describe a task in plain words. The proposals come with links to their pages, where the price and the contents are open. A free starter is installed at once. A paid one goes through a payment window that only you can confirm, and then the core installs it as one more service.
+
+<br clear="left">
 
 The same starter told at length, with a call you can copy: [AI marketplace starter](https://fractera.ai/en/starters/marketplace). The idea behind it: [A marketplace of microservices for AI agents](https://fractera.ai/en/ai-workspace-architect/ai-microservices-marketplace).
 
@@ -118,13 +134,21 @@ The same starter told at length, with a call you can copy: [AI marketplace start
 - A free starter was installed from start to finish. We have not yet watched a paid purchase go the whole way.
 - A starter gives you a fast beginning. Nobody promises that it solves your task in every case.
 
+<img align="left" width="150" height="164" src="public/images/readme/microservices-for-ai-agents.webp" alt="Fractera | How a native element differs from a custom one">
+
 ## How a native element differs from a custom one
 
 A native service does one job for all the apps of the node. A [custom app](https://github.com/Fractera/fractera-custom-item-starter) is a product for people, with its site, projects and a Mini App in Telegram. This repository is a native one: you do not open it as a separate product, your apps call it. Both kinds have their own code, address and Claude Code agent. The comparison side by side is in the [native template](https://github.com/Fractera/fractera-native-item-starter#how-a-native-element-differs-from-a-custom-one).
 
+<br clear="left">
+
+<img align="left" width="150" height="164" src="public/images/readme/launch-fork.webp" alt="Fractera | Get it free">
+
 ## Get it free
 
 You install Fractera, not this repository alone. Nine steps take you from Claude on your computer to your own Mini App in Telegram.
+
+<br clear="left">
 
 1. **Install Claude for your computer** — [claude.com/download](https://claude.com/download) — and sign in. You need the Pro plan
    or higher, which includes Claude Code.
@@ -155,9 +179,13 @@ Without Claude for the computer: install Claude Code CLI ([code.claude.com/docs/
 
 See a live node: **[fractera.ai](https://fractera.ai/en)**. The site itself runs on one.
 
+<img align="left" width="150" height="164" src="public/images/readme/launch-hero.webp" alt="Fractera | What a new node starts with">
+
 ## What a new node starts with
 
 The first start brings the core, your Personal HQ and eleven native services. Each has its own repository, and each can be taken, read and changed.
+
+<br clear="left">
 
 | Part | What it does |
 |---|---|
@@ -224,3 +252,4 @@ settings (not secret) through a door of yours. How to build it — the skill `se
 `describe:publish` (`npm run check:passport`), and `npm run check:callers` (in the prebuild) checks the code: the key has one reader,
 the card and the code agree, a door's outside call is paid through `paidCall` or marked `@owner-call` / `@free-call` with its reason. The code that calls a provider holds the key it calls with: advise a separate key for
 every native element.
+
